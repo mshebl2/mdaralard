@@ -246,7 +246,8 @@ class View {
             }
             return 'https://maps.google.com/maps?q=' . urlencode($raw) . '&t=&z=14&ie=UTF8&iwloc=&output=embed';
         }
-        return 'https://maps.google.com/maps?q=King+Abdulaziz+Port+Dammam+Saudi+Arabia&t=&z=14&ie=UTF8&iwloc=&output=embed';
+        // Default official office location for Madar Alard Customs Clearance
+        return 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3432.7639380963824!2d50.1009086!3d26.445825299999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e49fc77d442e385%3A0xad5aa80bedacf286!2z2YXZg9iq2Kgg2YXYr9in2LEg2KfZhNin2LHYtiDZhNmE2KrYrtmE2YrYtSDYp9mE2KzZhdix2YPZig!5e1!3m2!1sar!2ssa!4v1796047937501!5m2!1sar!2ssa';
     }
 
     /**
@@ -254,13 +255,16 @@ class View {
      */
     public static function googleMapExternalUrl(): string {
         $raw = trim(self::setting('google_map_embed', ''));
+        if (str_contains($raw, '0x3e49fc77d442e385') || str_contains($raw, '26.445825') || empty($raw)) {
+            return 'https://www.google.com/maps/place/%D9%85%D9%83%D8%AA%D8%A8+%D9%85%D8%AF%D8%A7%D8%B1+%D8%A7%D9%84%D8%A3%D8%B1%D8%B6+%D9%84%D9%84%D8%AA%D8%AE%D9%84%D9%8A%D8%B5+%D8%A7%D9%84%D8%AC%D9%85%D8%B1%D9%83%D9%8A%E2%80%AD/@26.4458253,50.1009086,17z';
+        }
         if (!empty($raw) && !str_contains($raw, '<iframe')) {
             if (str_starts_with($raw, 'http://') || str_starts_with($raw, 'https://')) {
                 return $raw;
             }
             return 'https://www.google.com/maps/search/?api=1&query=' . urlencode($raw);
         }
-        $addr = self::setting('google_map_address', 'King Abdulaziz Port Dammam');
+        $addr = self::setting('google_map_address', 'الدمام، طريق الملك عبد العزيز، مكتب مدار الأرض للتخليص الجمركي');
         return 'https://www.google.com/maps/search/?api=1&query=' . urlencode($addr);
     }
 

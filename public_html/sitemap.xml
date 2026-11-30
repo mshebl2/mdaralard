@@ -7,7 +7,7 @@
     <loc>https://mdaralard.com/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/?lang=en"/>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -17,7 +17,7 @@
     <loc>https://mdaralard.com/services</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/services?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/services?lang=en"/>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -27,7 +27,7 @@
     <loc>https://mdaralard.com/quote</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/quote?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/quote?lang=en"/>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -37,7 +37,7 @@
     <loc>https://mdaralard.com/demurrage-guide</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/demurrage-guide?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/demurrage-guide?lang=en"/>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -47,7 +47,7 @@
     <loc>https://mdaralard.com/blog</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/blog?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/blog?lang=en"/>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -57,7 +57,7 @@
     <loc>https://mdaralard.com/about</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/about?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/about?lang=en"/>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -67,9 +67,59 @@
     <loc>https://mdaralard.com/track</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/track?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/track?lang=en"/>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
+  </url>
+
+  <!-- Service 1: Sea & Air Imports -->
+  <url>
+    <loc>https://mdaralard.com/services/sea-air-imports</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/services/sea-air-imports?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/services/sea-air-imports?lang=en"/>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Service 2: Export Clearance -->
+  <url>
+    <loc>https://mdaralard.com/services/export-clearance</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/services/export-clearance?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/services/export-clearance?lang=en"/>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Service 3: Transit Clearance -->
+  <url>
+    <loc>https://mdaralard.com/services/transit-clearance</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/services/transit-clearance?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/services/transit-clearance?lang=en"/>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Service 4: SABER & SFDA -->
+  <url>
+    <loc>https://mdaralard.com/services/saber-sfda</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/services/saber-sfda?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/services/saber-sfda?lang=en"/>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Service 5: Tariff Consulting -->
+  <url>
+    <loc>https://mdaralard.com/services/tariff-consulting</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/services/tariff-consulting?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/services/tariff-consulting?lang=en"/>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
 
   <!-- Blog Article 1: Import Documents Guide -->
@@ -77,7 +127,7 @@
     <loc>https://mdaralard.com/blog/import-documents-guide-before-vessel-arrival</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/blog/import-documents-guide-before-vessel-arrival?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/blog/import-documents-guide-before-vessel-arrival?lang=en"/>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -87,7 +137,7 @@
     <loc>https://mdaralard.com/blog/how-to-determine-hs-code-accurately</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/blog/how-to-determine-hs-code-accurately?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/blog/how-to-determine-hs-code-accurately?lang=en"/>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -97,7 +147,7 @@
     <loc>https://mdaralard.com/blog/saber-compliance-certificates-requirements</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/blog/saber-compliance-certificates-requirements?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/blog/saber-compliance-certificates-requirements?lang=en"/>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -107,7 +157,7 @@
     <loc>https://mdaralard.com/blog/fcl-vs-lcl-customs-clearance-differences</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/blog/fcl-vs-lcl-customs-clearance-differences?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/blog/fcl-vs-lcl-customs-clearance-differences?lang=en"/>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -117,7 +167,7 @@
     <loc>https://mdaralard.com/blog/sfda-food-medical-clearance-procedures</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/blog/sfda-food-medical-clearance-procedures?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/blog/sfda-food-medical-clearance-procedures?lang=en"/>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -127,7 +177,7 @@
     <loc>https://mdaralard.com/blog/common-reasons-for-customs-delays-how-to-avoid</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/blog/common-reasons-for-customs-delays-how-to-avoid?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/blog/common-reasons-for-customs-delays-how-to-avoid?lang=en"/>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

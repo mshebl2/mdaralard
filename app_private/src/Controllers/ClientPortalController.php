@@ -544,8 +544,21 @@ class ClientPortalController {
             die("غير مصرح بالوصول لهذا المرفق.");
         }
 
-        $filePath = APP_PATH . '/storage/uploads/quotes/' . basename($quote['attachment_path']);
-        if (!file_exists($filePath)) {
+        $cleanName = basename($quote['attachment_path']);
+        $candidates = [
+            APP_PATH . '/storage/documents/' . $cleanName,
+            APP_PATH . '/storage/uploads/quotes/' . $cleanName,
+            ($this->config['storage']['documents_path'] ?? '') . '/' . $cleanName,
+            APP_PATH . '/storage/' . $quote['attachment_path']
+        ];
+        $filePath = null;
+        foreach ($candidates as $cand) {
+            if (!empty($cand) && file_exists($cand)) {
+                $filePath = $cand;
+                break;
+            }
+        }
+        if (!$filePath) {
             http_response_code(404);
             die("الملف الفعلي غير متوفر على السيرفر.");
         }

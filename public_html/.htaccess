@@ -15,6 +15,9 @@ DirectoryIndex index.php
     RewriteCond %{REQUEST_URI} (.+)/$
     RewriteRule ^ %1 [L,R=301]
 
+    # Route dynamic sitemap and robots through front controller
+    RewriteRule ^sitemap\.xml$ index.php [L,QSA]
+
     # Handle Front Controller...
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f

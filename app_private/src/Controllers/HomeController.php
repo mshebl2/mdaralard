@@ -80,26 +80,88 @@ class HomeController {
     }
 
     public function sitemap(): void {
-        $articles = Database::fetchAll("SELECT slug, updated_at FROM articles WHERE is_published = 1");
         $baseUrl = rtrim($this->config['app_url'], '/');
+        $today = date('Y-m-d');
+
+        try {
+            $articles = Database::fetchAll("SELECT slug, updated_at, created_at FROM articles WHERE is_published = 1 ORDER BY id ASC");
+        } catch (\Throwable $e) {
+            $articles = [];
+        }
+
+        try {
+            $services = Database::fetchAll("SELECT slug, updated_at FROM services WHERE is_active = 1 ORDER BY id ASC");
+        } catch (\Throwable $e) {
+            $services = [];
+        }
 
         header('Content-Type: application/xml; charset=utf-8');
-        echo '<?xml version="1.0" encoding="UTF-8"?>';
-        echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
-        
-        $staticPages = ['', 'about', 'services', 'demurrage-guide', 'quote', 'track', 'blog'];
-        foreach ($staticPages as $p) {
-            $loc = $p === '' ? $baseUrl : "$baseUrl/$p";
-            echo "<url><loc>{$loc}</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>";
+        echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+        echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' . "\n";
+
+        // 1. Core High-Priority Pages
+        $corePages = [
+            ''                => ['freq' => 'daily',   'prio' => '1.0'],
+            'services'        => ['freq' => 'weekly',  'prio' => '0.9'],
+            'quote'           => ['freq' => 'weekly',  'prio' => '0.9'],
+            'demurrage-guide' => ['freq' => 'weekly',  'prio' => '0.9'],
+            'blog'            => ['freq' => 'daily',   'prio' => '0.9'],
+            'about'           => ['freq' => 'monthly', 'prio' => '0.8'],
+            'track'           => ['freq' => 'daily',   'prio' => '0.8']
+        ];
+
+        foreach ($corePages as $slug => $meta) {
+            $loc = $slug === '' ? $baseUrl : "$baseUrl/$slug";
+            $arAlt = $slug === '' ? "$baseUrl/?lang=ar" : "$baseUrl/$slug?lang=ar";
+            $enAlt = $slug === '' ? "$baseUrl/?lang=en" : "$baseUrl/$slug?lang=en";
+
+            echo "  <url>\n";
+            echo "    <loc>{$loc}</loc>\n";
+            echo "    <xhtml:link rel=\"alternate\" hreflang=\"ar\" href=\"{$arAlt}\"/>\n";
+            echo "    <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"{$enAlt}\"/>\n";
+            echo "    <lastmod>{$today}</lastmod>\n";
+            echo "    <changefreq>{$meta['freq']}</changefreq>\n";
+            echo "    <priority>{$meta['prio']}</priority>\n";
+            echo "  </url>\n";
         }
 
+        // 2. Specialized Customs Services
+        foreach ($services as $s) {
+            $slug = $s['slug'];
+            $loc = "$baseUrl/services/" . rawurlencode($slug);
+            $arAlt = "$baseUrl/services/" . rawurlencode($slug) . "?lang=ar";
+            $enAlt = "$baseUrl/services/" . rawurlencode($slug) . "?lang=en";
+            $lastmod = !empty($s['updated_at']) ? date('Y-m-d', strtotime($s['updated_at'])) : $today;
+
+            echo "  <url>\n";
+            echo "    <loc>{$loc}</loc>\n";
+            echo "    <xhtml:link rel=\"alternate\" hreflang=\"ar\" href=\"{$arAlt}\"/>\n";
+            echo "    <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"{$enAlt}\"/>\n";
+            echo "    <lastmod>{$lastmod}</lastmod>\n";
+            echo "    <changefreq>weekly</changefreq>\n";
+            echo "    <priority>0.85</priority>\n";
+            echo "  </url>\n";
+        }
+
+        // 3. Knowledge Hub & Customs Blog Articles
         foreach ($articles as $a) {
-            $loc = "$baseUrl/blog/" . rawurlencode($a['slug']);
-            $lastmod = date('Y-m-d', strtotime($a['updated_at'] ?? 'now'));
-            echo "<url><loc>{$loc}</loc><lastmod>{$lastmod}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>";
+            $slug = $a['slug'];
+            $loc = "$baseUrl/blog/" . rawurlencode($slug);
+            $arAlt = "$baseUrl/blog/" . rawurlencode($slug) . "?lang=ar";
+            $enAlt = "$baseUrl/blog/" . rawurlencode($slug) . "?lang=en";
+            $lastmod = !empty($a['updated_at']) ? date('Y-m-d', strtotime($a['updated_at'])) : (!empty($a['created_at']) ? date('Y-m-d', strtotime($a['created_at'])) : $today);
+
+            echo "  <url>\n";
+            echo "    <loc>{$loc}</loc>\n";
+            echo "    <xhtml:link rel=\"alternate\" hreflang=\"ar\" href=\"{$arAlt}\"/>\n";
+            echo "    <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"{$enAlt}\"/>\n";
+            echo "    <lastmod>{$lastmod}</lastmod>\n";
+            echo "    <changefreq>monthly</changefreq>\n";
+            echo "    <priority>0.8</priority>\n";
+            echo "  </url>\n";
         }
 
-        echo '</urlset>';
+        echo '</urlset>' . "\n";
         exit;
     }
 

@@ -28,8 +28,14 @@
   <!-- Geographic and Location Signals for Saudi SERP Local Pack -->
   <meta name="geo.region" content="SA-04"/>
   <meta name="geo.placename" content="Dammam, Saudi Arabia"/>
-  <meta name="geo.position" content="26.4344;50.1033"/>
-  <meta name="ICBM" content="26.4344, 50.1033"/>
+  <meta name="geo.position" content="26.445825;50.100909"/>
+  <meta name="ICBM" content="26.445825, 50.100909"/>
+
+  <!-- Google Search Console Verification -->
+  <?php $gVerify = \Madar\View::setting('google_site_verification', ''); ?>
+  <?php if (!empty($gVerify)): ?>
+    <meta name="google-site-verification" content="<?= htmlspecialchars($gVerify) ?>"/>
+  <?php endif; ?>
 
   <!-- Canonical and Multilingual Hreflang Tags -->
   <link rel="canonical" href="<?= htmlspecialchars(\Madar\View::currentUrl()) ?>"/>
@@ -85,10 +91,11 @@
           "postalCode" => "32415",
           "addressCountry" => "SA"
         ],
+        "hasMap" => "https://www.google.com/maps/place/%D9%85%D9%83%D8%AA%D8%A8+%D9%85%D8%AF%D8%A7%D8%B1+%D8%A7%D9%84%D8%A3%D8%B1%D8%B6+%D9%84%D9%84%D8%AA%D8%AE%D9%84%D9%8A%D8%B5+%D8%A7%D9%84%D8%AC%D9%85%D8%B1%D9%83%D9%8A%E2%80%AD/@26.4458253,50.1009086,17z",
         "geo" => [
           "@type" => "GeoCoordinates",
-          "latitude" => 26.4344,
-          "longitude" => 50.1033
+          "latitude" => 26.4458253,
+          "longitude" => 50.1009086
         ],
         "openingHoursSpecification" => [
           [

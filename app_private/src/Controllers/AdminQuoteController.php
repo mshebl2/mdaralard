@@ -261,16 +261,29 @@ class AdminQuoteController {
             die('المستند المرفق غير موجود.');
         }
 
-        $docDir = $this->config['storage']['documents_path'];
+        $docDir = $this->config['storage']['documents_path'] ?? (APP_PATH . '/storage/documents');
         $cleanName = basename($quote['attachment_path']);
-        $fullPath = $docDir . '/' . $cleanName;
+        $candidates = [
+            $docDir . '/' . $cleanName,
+            APP_PATH . '/storage/documents/' . $cleanName,
+            APP_PATH . '/storage/uploads/quotes/' . $cleanName,
+            APP_PATH . '/storage/' . $quote['attachment_path']
+        ];
+        $fullPath = null;
+        foreach ($candidates as $cand) {
+            if (!empty($cand) && file_exists($cand)) {
+                $fullPath = $cand;
+                break;
+            }
+        }
 
-        if (!file_exists($fullPath)) {
+        if (!$fullPath) {
             http_response_code(404);
             die('الملف غير موجود على السيرفر.');
         }
 
-        header('Content-Type: application/pdf');
+        $mime = mime_content_type($fullPath) ?: 'application/pdf';
+        header('Content-Type: ' . $mime);
         header('Content-Disposition: inline; filename="' . ($quote['attachment_name'] ?: 'quote_document.pdf') . '"');
         header('Content-Length: ' . filesize($fullPath));
         readfile($fullPath);

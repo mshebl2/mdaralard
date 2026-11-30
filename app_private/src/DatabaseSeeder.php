@@ -306,9 +306,9 @@ class DatabaseSeeder {
             'social_youtube' => ['', 'social'],
             'social_tiktok' => ['', 'social'],
             'social_telegram' => ['', 'social'],
-            'google_map_embed' => ['https://maps.google.com/maps?q=King+Abdulaziz+Port+Dammam+Saudi+Arabia&t=&z=14&ie=UTF8&iwloc=&output=embed', 'contact'],
-            'google_map_title' => ['المقر الميداني الرئيسي - ميناء الملك عبد العزيز بالدمام', 'contact'],
-            'google_map_address' => ['بوابة الميناء الرئيسية، طريق الملك فيصل، الدمام، المملكة العربية السعودية', 'contact'],
+            'google_map_embed' => ['https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3432.7639380963824!2d50.1009086!3d26.445825299999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e49fc77d442e385%3A0xad5aa80bedacf286!2z2YXZg9iq2Kgg2YXYr9in2LEg2KfZhNin2LHYtiDZhNmE2KrYrtmE2YrYtSDYp9mE2KzZhdix2YPZig!5e1!3m2!1sar!2ssa!4v1796047937501!5m2!1sar!2ssa', 'contact'],
+            'google_map_title' => ['المقر الرئيسي - مكتب مدار الأرض للتخليص الجمركي', 'contact'],
+            'google_map_address' => ['الدمام، طريق الملك عبد العزيز، المنطقة الشرقية، المملكة العربية السعودية', 'contact'],
             'google_map_enabled' => ['1', 'contact'],
             'hero_badge' => ['شريكك الجمركي الأول بالمملكة • رخصة 4082', 'cms'],
             'hero_title' => ["تخليص جمركي موثوق وسريع\nلأعمالك عبر كافة موانئ ومنافذ المملكة", 'cms'],
@@ -343,6 +343,20 @@ class DatabaseSeeder {
                     'setting_group' => $grp
                 ]);
             }
+        }
+
+        // Auto-upgrade map setting to the official user-provided office location if currently set to placeholder
+        $currMap = Database::fetch("SELECT setting_value FROM `site_settings` WHERE `setting_key` = 'google_map_embed' LIMIT 1");
+        if ($currMap && (str_contains($currMap['setting_value'] ?? '', 'King+Abdulaziz+Port+Dammam') || empty($currMap['setting_value']))) {
+            Database::update('site_settings', [
+                'setting_value' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3432.7639380963824!2d50.1009086!3d26.445825299999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e49fc77d442e385%3A0xad5aa80bedacf286!2z2YXZg9iq2Kgg2YXYr9in2LEg2KfZhNin2LHYtiDZhNmE2KrYrtmE2YrYtSDYp9mE2KzZhdix2YPZig!5e1!3m2!1sar!2ssa!4v1796047937501!5m2!1sar!2ssa'
+            ], "setting_key = 'google_map_embed'");
+            Database::update('site_settings', [
+                'setting_value' => 'المقر الرئيسي - مكتب مدار الأرض للتخليص الجمركي'
+            ], "setting_key = 'google_map_title'");
+            Database::update('site_settings', [
+                'setting_value' => 'الدمام، طريق الملك عبد العزيز، المنطقة الشرقية، المملكة العربية السعودية'
+            ], "setting_key = 'google_map_address'");
         }
     }
 }

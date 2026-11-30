@@ -749,9 +749,16 @@
           </div>
           
           <div class="flex flex-wrap items-center gap-2">
+            <!-- Official Verified Office Location -->
+            <button type="button" onclick="setMapPreset('مكتب مدار الأرض للتخليص الجمركي (المقر الرئيسي)', 'المقر الرئيسي - مكتب مدار الأرض للتخليص الجمركي', 'الدمام، طريق الملك عبد العزيز، المنطقة الشرقية، المملكة العربية السعودية', 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3432.7639380963824!2d50.1009086!3d26.445825299999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e49fc77d442e385%3A0xad5aa80bedacf286!2z2YXZg9iq2Kgg2YXYr9in2LEg2KfZhNin2LHYtiDZhNmE2KrYrtmE2YrYtSDYp9mE2KzZhdix2YPZig!5e1!3m2!1sar!2ssa!4v1796047937501!5m2!1sar!2ssa')"
+                    class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs border border-emerald-300 transition-colors flex items-center gap-1 shadow-sm">
+              <span class="material-symbols-outlined text-sm text-emerald-600">verified</span>
+              <span>مقر المكتب الرئيسي (مكتب مدار الأرض)</span>
+            </button>
+
             <button type="button" onclick="setMapPreset('ميناء الملك عبد العزيز بالدمام', 'المقر الميداني - ميناء الملك عبد العزيز بالدمام', 'طريق الملك فيصل، بوابة الميناء، الدمام', 'https://maps.google.com/maps?q=King+Abdulaziz+Port+Dammam+Saudi+Arabia&t=&z=14&ie=UTF8&iwloc=&output=embed')"
                     class="px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-[#0284C7] font-bold text-xs border border-sky-200 transition-colors flex items-center gap-1">
-              <span>ميناء الدمام (الرئيسي)</span>
+              <span>ميناء الدمام</span>
             </button>
 
             <button type="button" onclick="setMapPreset('ميناء جدة الإسلامي', 'المكتب الميداني - ميناء جدة الإسلامي', 'طريق الميناء، محطة بوابة البحر الأحمر، جدة', 'https://maps.google.com/maps?q=Jeddah+Islamic+Port+Saudi+Arabia&t=&z=14&ie=UTF8&iwloc=&output=embed')"
@@ -835,7 +842,22 @@
       
       <!-- SEO Meta Tags -->
       <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/90 shadow-sm space-y-4">
-        <h3 class="text-sm font-bold text-brand-navy uppercase tracking-wider pb-3 border-b border-slate-100">تهيئة محركات البحث (SEO & Meta Tags)</h3>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+          <div>
+            <h3 class="text-sm font-bold text-brand-navy uppercase tracking-wider">تهيئة محركات البحث (SEO & Meta Tags)</h3>
+            <p class="text-[11px] text-slate-500 mt-0.5">تحسين تصدر الموقع في نتائج بحث جوجل للكلمات المفتاحية السعودية الأكثر طلباً.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <a href="<?= \Madar\View::url('sitemap.xml') ?>" target="_blank" class="px-3 py-1.5 rounded-xl bg-sky-50 text-sky-700 hover:bg-sky-100 text-xs font-bold border border-sky-200 flex items-center gap-1 transition-colors">
+              <span class="material-symbols-outlined text-sm">account_tree</span>
+              <span>خريطة الموقع XML</span>
+            </a>
+            <a href="<?= \Madar\View::url('robots.txt') ?>" target="_blank" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold border border-slate-200 flex items-center gap-1 transition-colors">
+              <span class="material-symbols-outlined text-sm">smart_toy</span>
+              <span>ملف Robots.txt</span>
+            </a>
+          </div>
+        </div>
         
         <div>
           <label class="block font-bold text-slate-700 mb-1">عنوان الموقع الرئيسي في جوجل (Meta Title):</label>
@@ -845,13 +867,22 @@
 
         <div>
           <label class="block font-bold text-slate-700 mb-1">وصف الميتا لمحركات البحث (Meta Description):</label>
-          <textarea name="meta_description" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs leading-relaxed focus:ring-2 focus:ring-brand-blue"><?= htmlspecialchars($settings['meta_description'] ?? 'مؤسسة مدار الأرض للتخليص الجمركي بالمملكة العربية السعودية - خدمات الفسح الجمركي السريع، تدقيق بوالص الشحن، استشارات سابر وهيئة الغذاء والدواء عبر كافة الموانئ والمطارات والمنافذ البرية.') ?></textarea>
+          <textarea name="meta_description" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs leading-relaxed focus:ring-2 focus:ring-brand-blue"><?= htmlspecialchars($settings['meta_description'] ?? 'مؤسسة مدار الأرض للتخليص الجمركي رخصة 4082. خدمات فسح فوري للشحنات البحرية والجوية والبرية بميناء الدمام، جدة، ومطار الرياض مع تجنب غرامات الأرضيات وشهادات سابر.') ?></textarea>
         </div>
 
         <div>
-          <label class="block font-bold text-slate-700 mb-1">الكلمات المفتاحية (Meta Keywords):</label>
-          <input type="text" name="meta_keywords" value="<?= htmlspecialchars($settings['meta_keywords'] ?? 'تخليص جمركي, مخلص جمركي السعودية, ميناء الدمام, ميناء جدة, مطار الرياض, فسح شحنات, شهادات سابر') ?>"
-                 class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs focus:ring-2 focus:ring-brand-blue">
+          <label class="block font-bold text-slate-700 mb-1">الكلمات المفتاحية المستهدفة (Meta Keywords):</label>
+          <textarea name="meta_keywords" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs leading-relaxed focus:ring-2 focus:ring-brand-blue"><?= htmlspecialchars($settings['meta_keywords'] ?? 'تخليص جمركي, مخلص جمركي معتمد, تخليص جمركي ميناء الملك عبدالعزيز بالدمام, تخليص جمركي الدمام, تخليص جمركي ميناء جدة الإسلامي, تخليص جمركي مطار الملك خالد الرياض, تخليص جمركي جسر الملك فهد, مكتب تخليص جمركي, شركة تخليص جمركي السعودية, تفويض منصة فسح, شهادات سابر SABER, فسح هيئة الغذاء والدواء SFDA, تصنيف بنود التعريفة HS Code, تفادي غرامات الأرضيات بالموانئ, رخصة تخليص جمركي 4082, خدمات لوجستية واستيراد وتصدير') ?></textarea>
+          <p class="text-[11px] text-slate-400 mt-1">افصل بين الكلمات بفاصلة (,). تم تضمين أهم الكلمات اللوجستية السعودية عالية البحث مسبقاً.</p>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">رمز التحقق من ملكية الموقع في Google Search Console (HTML Tag Content):</label>
+          <input type="text" name="google_site_verification" dir="ltr"
+                 value="<?= htmlspecialchars($settings['google_site_verification'] ?? '') ?>"
+                 placeholder="e.g. 4v1796047937501_aBcDeFgHiJkLmNoPqRsTuVwXyZ"
+                 class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs font-code-tracking focus:ring-2 focus:ring-brand-blue">
+          <p class="text-[11px] text-slate-400 mt-1">إذا أردت ربط الموقع مع Google Search Console لتسريع الأرشفة، الصق فقط قيمة content هنا.</p>
         </div>
       </div>
 

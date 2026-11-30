@@ -55,7 +55,7 @@ class AdminSettingController {
             'google_map_embed', 'google_map_title', 'google_map_address', 'google_map_enabled',
 
             // 4. SEO & System
-            'meta_title', 'meta_description', 'meta_keywords',
+            'meta_title', 'meta_description', 'meta_keywords', 'google_site_verification',
             'ports_covered', 'sms_driver', 'sms_sender_name', 'sms_api_key',
             'max_upload_size_mb'
         ];
@@ -63,8 +63,18 @@ class AdminSettingController {
         // 1. Handle Text / Option Settings
         foreach ($allowedKeys as $k) {
             if (isset($_POST[$k])) {
-                $val = ($k === 'google_map_embed') ? trim($_POST[$k]) : Security::clean($_POST[$k]);
-                $this->saveSetting($k, $val);
+                if ($k === 'google_map_embed') {
+                    $rawMap = trim($_POST[$k]);
+                    if (preg_match('/src=["\']([^"\']+)["\']/i', $rawMap, $m)) {
+                        $val = $m[1];
+                    } else {
+                        $val = $rawMap;
+                    }
+                } else {
+                    $val = Security::clean($_POST[$k]);
+                }
+                $grp = in_array($k, ['meta_title', 'meta_description', 'meta_keywords', 'google_site_verification']) ? 'seo' : 'general';
+                $this->saveSetting($k, $val, $grp);
             }
         }
 
