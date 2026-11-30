@@ -89,8 +89,8 @@
               E-mail / البريد الإلكتروني
             </label>
             <div class="relative">
-              <input type="email" id="email" name="email" required autofocus value="admin@mdaralard.com" dir="ltr"
-                     placeholder="yatingzang0215@gmail.com"
+              <input type="email" id="email" name="email" required autofocus dir="ltr"
+                     placeholder="admin@mdaralard.com"
                      class="w-full px-4 py-3 rounded-lg bg-[#EFF2F6] border-0 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0047B3] font-sans placeholder-slate-400 transition-all">
             </div>
           </div>
@@ -105,7 +105,7 @@
                 نسيت كلمة المرور؟
               </a>
             </div>
-            <input type="password" id="password" name="password" required value="Admin@123456" dir="ltr"
+            <input type="password" id="password" name="password" required dir="ltr"
                    placeholder="••••••••••••"
                    class="w-full px-4 py-3 rounded-lg bg-[#EFF2F6] border-0 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0047B3] font-sans placeholder-slate-400 transition-all">
           </div>
@@ -124,21 +124,6 @@
             تسجيل الدخول (Sign in)
           </button>
         </form>
-
-        <!-- Quick Demo Credentials Box -->
-        <div class="mt-4 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-500 space-y-1 text-right">
-          <div class="font-bold text-slate-700 flex items-center justify-between">
-            <span class="flex items-center gap-1">
-              <span class="material-symbols-outlined text-sm text-[#0047B3]">key</span>
-              <span>حسابات الاختبار الافتراضية:</span>
-            </span>
-            <span class="text-[10px] bg-slate-200 px-1.5 py-0.5 rounded text-slate-600">جاهز للتجربة</span>
-          </div>
-          <div class="flex items-center justify-between font-mono text-[10px] text-slate-600" dir="ltr">
-            <span>admin@mdaralard.com</span>
-            <span>Admin@123456</span>
-          </div>
-        </div>
 
       </div>
 
