@@ -72,8 +72,7 @@ class AdminSettingController {
         if (!empty($_FILES['logo_file']['name']) && $_FILES['logo_file']['error'] === UPLOAD_ERR_OK) {
             $ext = strtolower(pathinfo($_FILES['logo_file']['name'], PATHINFO_EXTENSION));
             if (in_array($ext, ['png', 'jpg', 'jpeg', 'webp', 'svg'], true)) {
-                $targetFile = PUBLIC_PATH . '/assets/images/logo.png';
-                if (move_uploaded_file($_FILES['logo_file']['tmp_name'], $targetFile)) {
+                if (View::saveUploadedAsset($_FILES['logo_file']['tmp_name'], 'images/logo.png')) {
                     $this->saveSetting('site_logo', 'images/logo.png', 'identity');
                 }
             }
@@ -102,22 +101,13 @@ class AdminSettingController {
             if (!empty($_FILES[$inputName]['name']) && $_FILES[$inputName]['error'] === UPLOAD_ERR_OK) {
                 $ext = strtolower(pathinfo($_FILES[$inputName]['name'], PATHINFO_EXTENSION));
                 if (in_array($ext, ['png', 'jpg', 'jpeg', 'webp'], true)) {
-                    $targetFile = PUBLIC_PATH . '/assets/' . $relPath;
-                    $dir = dirname($targetFile);
-                    if (!is_dir($dir)) {
-                        mkdir($dir, 0755, true);
-                    }
-                    move_uploaded_file($_FILES[$inputName]['tmp_name'], $targetFile);
+                    View::saveUploadedAsset($_FILES[$inputName]['tmp_name'], $relPath);
                 }
             }
         }
 
         // 4. Handle Adding Multiple New Hero Slides from Device
         if (!empty($_FILES['hero_add_slides']['name'][0])) {
-            $slideDir = PUBLIC_PATH . '/assets/images/hero_slides';
-            if (!is_dir($slideDir)) {
-                mkdir($slideDir, 0755, true);
-            }
             $curr = View::setting('hero_images', '');
             $list = !empty($curr) ? array_filter(array_map('trim', explode("\n", str_replace("\r", "", $curr)))) : [
                 'images/hero_ship.jpg',
@@ -131,8 +121,7 @@ class AdminSettingController {
                     $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
                     if (in_array($ext, ['png', 'jpg', 'jpeg', 'webp'], true)) {
                         $filename = 'hero_' . time() . '_' . $k . '.' . $ext;
-                        $targetFile = $slideDir . '/' . $filename;
-                        if (move_uploaded_file($_FILES['hero_add_slides']['tmp_name'][$k], $targetFile)) {
+                        if (View::saveUploadedAsset($_FILES['hero_add_slides']['tmp_name'][$k], 'images/hero_slides/' . $filename)) {
                             $list[] = 'images/hero_slides/' . $filename;
                         }
                     }
@@ -142,13 +131,8 @@ class AdminSettingController {
         } elseif (!empty($_FILES['hero_add_slide']['name']) && $_FILES['hero_add_slide']['error'] === UPLOAD_ERR_OK) {
             $ext = strtolower(pathinfo($_FILES['hero_add_slide']['name'], PATHINFO_EXTENSION));
             if (in_array($ext, ['png', 'jpg', 'jpeg', 'webp'], true)) {
-                $slideDir = PUBLIC_PATH . '/assets/images/hero_slides';
-                if (!is_dir($slideDir)) {
-                    mkdir($slideDir, 0755, true);
-                }
                 $filename = 'slide_' . time() . '.' . $ext;
-                $targetFile = $slideDir . '/' . $filename;
-                if (move_uploaded_file($_FILES['hero_add_slide']['tmp_name'], $targetFile)) {
+                if (View::saveUploadedAsset($_FILES['hero_add_slide']['tmp_name'], 'images/hero_slides/' . $filename)) {
                     $curr = View::setting('hero_images', '');
                     $list = !empty($curr) ? array_filter(array_map('trim', explode("\n", str_replace("\r", "", $curr)))) : [
                         'images/hero_ship.jpg',

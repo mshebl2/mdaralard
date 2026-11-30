@@ -246,11 +246,28 @@
   <div id="scroll-progress-bar"></div>
 
   <?php if (\Madar\View::setting('announcement_enabled', '0') === '1' && !empty(\Madar\View::setting('announcement_text'))): ?>
-    <!-- Dynamic Top Announcement Banner from Admin CMS -->
-    <div class="bg-gradient-to-r from-brand-navy via-brand-blue to-brand-navy text-white py-2 px-4 text-center text-xs font-bold border-b border-sky-400/20 relative z-50">
-      <div class="max-w-6xl mx-auto flex items-center justify-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
-        <span><?= htmlspecialchars(\Madar\View::setting('announcement_text')) ?></span>
+    <?php $announceText = \Madar\View::setting('announcement_text'); ?>
+    <!-- Dynamic Animated Scrolling Top Announcement Ribbon (Ticker / Marquee) -->
+    <div class="bg-gradient-to-r from-brand-navy via-[#0A2540] to-brand-navy text-white py-2 overflow-hidden border-b border-sky-400/20 relative z-50 select-none shadow-sm cursor-default" title="<?= htmlspecialchars($announceText) ?>">
+      <div class="ticker-wrap">
+        <div class="ticker-move inline-flex items-center gap-12 font-bold text-xs tracking-wide">
+          <div class="inline-flex items-center gap-3 shrink-0">
+            <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+            <span><?= htmlspecialchars($announceText) ?></span>
+          </div>
+          <div class="inline-flex items-center gap-3 shrink-0 text-sky-400/80">
+            <span>✦</span>
+            <span><?= htmlspecialchars($announceText) ?></span>
+          </div>
+          <div class="inline-flex items-center gap-3 shrink-0">
+            <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+            <span><?= htmlspecialchars($announceText) ?></span>
+          </div>
+          <div class="inline-flex items-center gap-3 shrink-0 text-sky-400/80">
+            <span>✦</span>
+            <span><?= htmlspecialchars($announceText) ?></span>
+          </div>
+        </div>
       </div>
     </div>
   <?php endif; ?>

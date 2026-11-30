@@ -51,10 +51,71 @@ class View {
     }
 
     public static function asset(string $path): string {
+        if (empty(trim($path))) {
+            return self::url('assets/images/hero_ship.jpg');
+        }
+
+        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://') || str_starts_with($path, '//')) {
+            return $path;
+        }
+
+        // Strip leading slashes and any repeated 'assets/' prefixes
         $cleanPath = ltrim($path, '/');
-        $fullPath = defined('PUBLIC_PATH') ? PUBLIC_PATH . '/assets/' . $cleanPath : '';
-        $ver = (file_exists($fullPath)) ? filemtime($fullPath) : 1;
+        $cleanPath = preg_replace('#^(assets/)+#i', '', $cleanPath);
+
+        // Check possible full paths on disk for accurate cache busting & existence
+        $candidatePaths = [
+            (defined('PUBLIC_PATH') ? PUBLIC_PATH . '/assets/' . $cleanPath : ''),
+            (defined('PUBLIC_PATH') ? PUBLIC_PATH . '/' . $cleanPath : ''),
+            (defined('PUBLIC_PATH') ? PUBLIC_PATH . '/public_html/assets/' . $cleanPath : ''),
+            dirname(__DIR__, 2) . '/assets/' . $cleanPath,
+            dirname(__DIR__, 2) . '/public_html/assets/' . $cleanPath
+        ];
+
+        $ver = 1;
+        foreach ($candidatePaths as $cp) {
+            if (!empty($cp) && file_exists($cp)) {
+                $ver = filemtime($cp);
+                break;
+            }
+        }
+
         return self::url('assets/' . $cleanPath) . '?v=' . $ver;
+    }
+
+    public static function saveUploadedAsset(string $tmpName, string $relPath): bool {
+        $cleanRel = ltrim($relPath, '/');
+        $cleanRel = preg_replace('#^(assets/)+#i', '', $cleanRel);
+
+        $possibleDirs = array_unique(array_filter([
+            defined('PUBLIC_PATH') ? PUBLIC_PATH . '/assets' : null,
+            defined('PUBLIC_PATH') ? PUBLIC_PATH . '/public_html/assets' : null,
+            dirname(__DIR__, 2) . '/assets',
+            dirname(__DIR__, 2) . '/public_html/assets',
+        ]));
+
+        $saved = false;
+        $firstSaved = null;
+        foreach ($possibleDirs as $baseDir) {
+            $dest = $baseDir . '/' . $cleanRel;
+            $parent = dirname($dest);
+            if (!is_dir($parent)) {
+                @mkdir($parent, 0777, true);
+            }
+            if (!$saved) {
+                if (@move_uploaded_file($tmpName, $dest) || @copy($tmpName, $dest)) {
+                    $saved = true;
+                    $firstSaved = $dest;
+                    @chmod($dest, 0666);
+                }
+            } else {
+                if ($firstSaved && file_exists($firstSaved) && $firstSaved !== $dest) {
+                    @copy($firstSaved, $dest);
+                    @chmod($dest, 0666);
+                }
+            }
+        }
+        return $saved;
     }
 
     public static function setting(string $key, string $default = ''): string {

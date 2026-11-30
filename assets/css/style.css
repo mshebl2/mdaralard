@@ -402,3 +402,47 @@ body.drawer-open {
     height: 40px !important;
   }
 }
+
+/* ========================================================
+   Continuous News Ticker Animation (RTL & LTR Seamless Ribbon)
+   ======================================================== */
+.ticker-wrap {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+}
+
+.ticker-move {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: ticker-rtl-scroll 24s linear infinite;
+  will-change: transform;
+}
+
+.ticker-wrap:hover .ticker-move {
+  animation-play-state: paused;
+}
+
+@keyframes ticker-rtl-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+
+[dir="ltr"] .ticker-move {
+  animation: ticker-ltr-scroll 24s linear infinite;
+}
+
+@keyframes ticker-ltr-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}

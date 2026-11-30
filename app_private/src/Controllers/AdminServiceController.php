@@ -62,13 +62,10 @@ class AdminServiceController {
         if (!empty($_FILES['image_file']['name']) && $_FILES['image_file']['error'] === UPLOAD_ERR_OK) {
             $ext = strtolower(pathinfo($_FILES['image_file']['name'], PATHINFO_EXTENSION));
             if (in_array($ext, ['png', 'jpg', 'jpeg', 'webp'], true)) {
-                $dir = PUBLIC_PATH . '/assets/images/services';
-                if (!is_dir($dir)) {
-                    mkdir($dir, 0755, true);
-                }
                 $filename = 'srv_' . time() . '_' . substr(md5(uniqid()), 0, 6) . '.' . $ext;
-                if (move_uploaded_file($_FILES['image_file']['tmp_name'], $dir . '/' . $filename)) {
-                    $imageUrl = 'images/services/' . $filename;
+                $relPath = 'images/services/' . $filename;
+                if (View::saveUploadedAsset($_FILES['image_file']['tmp_name'], $relPath)) {
+                    $imageUrl = $relPath;
                 }
             }
         }
@@ -123,13 +120,10 @@ class AdminServiceController {
         if (!empty($_FILES['image_file']['name']) && $_FILES['image_file']['error'] === UPLOAD_ERR_OK) {
             $ext = strtolower(pathinfo($_FILES['image_file']['name'], PATHINFO_EXTENSION));
             if (in_array($ext, ['png', 'jpg', 'jpeg', 'webp'], true)) {
-                $dir = PUBLIC_PATH . '/assets/images/services';
-                if (!is_dir($dir)) {
-                    mkdir($dir, 0755, true);
-                }
                 $filename = 'srv_' . time() . '_' . substr(md5(uniqid()), 0, 6) . '.' . $ext;
-                if (move_uploaded_file($_FILES['image_file']['tmp_name'], $dir . '/' . $filename)) {
-                    $imageUrl = 'images/services/' . $filename;
+                $relPath = 'images/services/' . $filename;
+                if (View::saveUploadedAsset($_FILES['image_file']['tmp_name'], $relPath)) {
+                    $imageUrl = $relPath;
                 }
             }
         }
