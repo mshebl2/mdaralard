@@ -11,7 +11,7 @@ madar_al_ard_customs_clearance/
 subtle_dark_atmospheric_panoramic_photograph_of_maritime_shipping_container/
 
 # Local databases & logs
-app_private/storage/database.sqlite
+*.sqlite
 app_private/storage/logs/*.log
 app_private/storage/documents/*
 !app_private/storage/documents/.gitkeep
