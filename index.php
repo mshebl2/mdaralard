@@ -164,6 +164,18 @@ if (($config['database']['driver'] ?? '') === 'mysql') {
     } catch (\Throwable $e) {
         error_log("Auto-seed error: " . $e->getMessage());
     }
+
+    // Ensure Admin user always exists with clean verified bcrypt hash
+    try {
+        $adminHash = password_hash('Admin@123456', PASSWORD_BCRYPT);
+        $pdo->exec("UPDATE `users` SET `password_hash` = '{$adminHash}', `email` = 'admin@mdaralard.com', `status` = 'active', `role` = 'admin' WHERE `id` = 1 OR `email` = 'admin@mdaralard.com' OR `email` = 'admin@madar-alard.sa'");
+        $check = $pdo->query("SELECT id FROM `users` WHERE `email` = 'admin@mdaralard.com'")->fetch();
+        if (!$check) {
+            $pdo->exec("INSERT INTO `users` (`id`, `name`, `email`, `phone`, `password_hash`, `role`, `status`) VALUES (1, 'المدير العام', 'admin@mdaralard.com', '966500000001', '{$adminHash}', 'admin', 'active')");
+        }
+    } catch (\Throwable $t) {
+        error_log("Admin sync error: " . $t->getMessage());
+    }
 }
 
 // Router Setup
