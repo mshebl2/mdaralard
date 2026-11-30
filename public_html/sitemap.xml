@@ -1,0 +1,135 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  
+  <!-- Home Page -->
+  <url>
+    <loc>https://mdaralard.com/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/?lang=en"/>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Services Overview -->
+  <url>
+    <loc>https://mdaralard.com/services</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/services?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/services?lang=en"/>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Request a Quote & Contact -->
+  <url>
+    <loc>https://mdaralard.com/quote</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/quote?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/quote?lang=en"/>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Customs Demurrage Avoidance Guide -->
+  <url>
+    <loc>https://mdaralard.com/demurrage-guide</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/demurrage-guide?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/demurrage-guide?lang=en"/>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Customs Knowledge Hub & Blog -->
+  <url>
+    <loc>https://mdaralard.com/blog</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/blog?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/blog?lang=en"/>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- About Institution & Accreditation -->
+  <url>
+    <loc>https://mdaralard.com/about</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/about?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/about?lang=en"/>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Track Shipment Portal -->
+  <url>
+    <loc>https://mdaralard.com/track</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/track?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/track?lang=en"/>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Blog Article 1: Import Documents Guide -->
+  <url>
+    <loc>https://mdaralard.com/blog/import-documents-guide-before-vessel-arrival</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/blog/import-documents-guide-before-vessel-arrival?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/blog/import-documents-guide-before-vessel-arrival?lang=en"/>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Blog Article 2: HS Code Classification -->
+  <url>
+    <loc>https://mdaralard.com/blog/how-to-determine-hs-code-accurately</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/blog/how-to-determine-hs-code-accurately?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/blog/how-to-determine-hs-code-accurately?lang=en"/>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Blog Article 3: SABER Certificates -->
+  <url>
+    <loc>https://mdaralard.com/blog/saber-compliance-certificates-requirements</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/blog/saber-compliance-certificates-requirements?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/blog/saber-compliance-certificates-requirements?lang=en"/>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Blog Article 4: FCL vs LCL -->
+  <url>
+    <loc>https://mdaralard.com/blog/fcl-vs-lcl-customs-clearance-differences</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/blog/fcl-vs-lcl-customs-clearance-differences?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/blog/fcl-vs-lcl-customs-clearance-differences?lang=en"/>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Blog Article 5: SFDA Food & Medical Clearance -->
+  <url>
+    <loc>https://mdaralard.com/blog/sfda-food-medical-clearance-procedures</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/blog/sfda-food-medical-clearance-procedures?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/blog/sfda-food-medical-clearance-procedures?lang=en"/>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Blog Article 6: Port Delays Avoidance -->
+  <url>
+    <loc>https://mdaralard.com/blog/common-reasons-for-customs-delays-how-to-avoid</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdaralard.com/blog/common-reasons-for-customs-delays-how-to-avoid?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdaralard.com/blog/common-reasons-for-customs-delays-how-to-avoid?lang=en"/>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+</urlset>

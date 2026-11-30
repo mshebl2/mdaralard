@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+Disallow: /portal/
+Disallow: /admin/
+Disallow: /install.php
+Disallow: /scratch/
+
+# Googlebot specific directives
+User-agent: Googlebot
+Allow: /
+Allow: /assets/
+
+# Crawl-delay
+Crawl-delay: 1
+
+# XML Sitemap Location
+Sitemap: https://mdaralard.com/sitemap.xml
