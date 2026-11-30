@@ -72,14 +72,14 @@
         "description" => $isEn
           ? "Accredited customs brokerage establishment (ZATCA License 4082) providing fast sea, air, and land clearance across King Abdulaziz Port Dammam, Jeddah Islamic Port, and Riyadh Airport."
           : "مؤسسة تخليص جمركي معتمدة ومرخصة برقم 4082 من هيئة الزكاة والضريبة والجمارك (ZATCA)، تغطي ميناء الدمام، ميناء جدة الإسلامي، ومطار الرياض الدولي.",
-        "telephone" => "+966138330000",
-        "email" => "info@mdaralard.com",
+        "telephone" => \Madar\View::cleanPhone(),
+        "email" => \Madar\View::setting('contact_email', 'info@mdaralard.com'),
         "priceRange" => "$$",
         "paymentAccepted" => ["Cash", "Credit Card", "SADAD", "Bank Transfer"],
         "currenciesAccepted" => "SAR",
         "address" => [
           "@type" => "PostalAddress",
-          "streetAddress" => $isEn ? "King Abdulaziz Road, Logistics Trade Tower" : "طريق الملك عبد العزيز، برج التجارة اللوجستي",
+          "streetAddress" => \Madar\View::setting('contact_address', $isEn ? "King Abdulaziz Road, Logistics Trade Tower" : "طريق الملك عبد العزيز، برج التجارة اللوجستي"),
           "addressLocality" => $isEn ? "Dammam" : "الدمام",
           "addressRegion" => $isEn ? "Eastern Province" : "المنطقة الشرقية",
           "postalCode" => "32415",
@@ -245,8 +245,11 @@
   <!-- Top Reading Scroll Progress Bar -->
   <div id="scroll-progress-bar"></div>
 
-  <?php if (\Madar\View::setting('announcement_enabled', '0') === '1' && !empty(\Madar\View::setting('announcement_text'))): ?>
-    <?php $announceText = \Madar\View::setting('announcement_text'); ?>
+  <?php 
+    $announcementEnabled = (\Madar\View::setting('announcement_enabled', '1') === '1');
+    $announceText = \Madar\View::setting('announcement_text', 'نستقبل معاملاتكم عبر كافة الموانئ البحرية والجوية والبرية على مدار الساعة مع خدمة التسعير والرد المباشر.');
+  ?>
+  <?php if ($announcementEnabled && !empty($announceText)): ?>
     <!-- Dynamic Animated Scrolling Top Announcement Ribbon (Ticker / Marquee) -->
     <div class="bg-gradient-to-r from-brand-navy via-[#0A2540] to-brand-navy text-white py-2 overflow-hidden border-b border-sky-400/20 relative z-50 select-none shadow-sm cursor-default" title="<?= htmlspecialchars($announceText) ?>">
       <div class="ticker-wrap">
@@ -273,7 +276,7 @@
   <?php endif; ?>
 
   <!-- BEGIN: Floating Navigation Bar -->
-  <header class="fixed <?= (\Madar\View::setting('announcement_enabled', '0') === '1' && !empty(\Madar\View::setting('announcement_text'))) ? 'top-12' : 'top-2 sm:top-4' ?> left-0 right-0 z-40 px-2 sm:px-4 md:px-8 transition-all">
+  <header class="fixed <?= ($announcementEnabled && !empty($announceText)) ? 'top-12' : 'top-2 sm:top-4' ?> left-0 right-0 z-40 px-2 sm:px-4 md:px-8 transition-all">
     <div class="max-w-6xl mx-auto glass-nav bg-white/95 backdrop-blur-xl border border-white/80 shadow-xl shadow-black/10 rounded-full px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between transition-all duration-300">
       
       <!-- Brand Logo (Pure Logo Icon with Dynamic Height Control) -->
@@ -385,13 +388,12 @@
       <div class="pt-4 border-t border-slate-100 space-y-2.5">
         <!-- Call & WhatsApp buttons -->
         <div class="grid grid-cols-2 gap-2">
-          <a href="tel:<?= preg_replace('/\s+/', '', \Madar\View::setting('contact_phone', '+966138330000')) ?>" class="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-brand-navy text-xs font-bold transition-colors">
+          <a href="tel:<?= \Madar\View::cleanPhone() ?>" class="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-brand-navy text-xs font-bold transition-colors">
             <span class="material-symbols-outlined text-base text-sky-600">call</span>
             <span><?= $isEn ? 'Call Us' : 'اتصال مباشر' ?></span>
           </a>
           <?php 
-            $waLinks = \Madar\View::socialLinks();
-            $drawerWa = $waLinks['whatsapp']['url'] ?? ('https://wa.me/' . preg_replace('/[^0-9]/', '', \Madar\View::setting('contact_whatsapp', '966555555555')));
+            $drawerWa = \Madar\View::whatsappUrl();
           ?>
           <a href="<?= htmlspecialchars($drawerWa) ?>" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold transition-colors">
             <svg class="w-3.5 h-3.5 fill-[#25D366]" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm.01 1.67c4.54 0 8.24 3.7 8.24 8.24 0 2.2-.86 4.27-2.42 5.82a8.188 8.188 0 01-5.82 2.42c-1.46 0-2.89-.39-4.14-1.12l-.3-.18-3.08.81.82-3-.19-.31a8.167 8.167 0 01-1.25-4.44c0-4.54 3.7-8.24 8.24-8.24zm4.51 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.25-1.49-1.39-1.74-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.23.89 2.42 1.02 2.59.13.17 1.76 2.69 4.26 3.77.6.26 1.06.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.18-.47-.3z"/></svg>
@@ -468,11 +470,11 @@
             </div>
           </div>
           <p class="text-sm text-slate-300 leading-relaxed font-normal">
-            <?= \Madar\View::t('footer.about_desc') ?>
+            <?= htmlspecialchars(\Madar\View::setting('site_description', \Madar\View::t('footer.about_desc'))) ?>
           </p>
           <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-xs font-bold text-sky-400">
             <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-            <span><?= \Madar\View::t('footer.license_note') ?></span>
+            <span><?= htmlspecialchars(\Madar\View::setting('license_number', '4082 معتمد من ZATCA')) ?></span>
           </div>
 
           <!-- Social Media Channels Bar -->
@@ -543,7 +545,7 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
                 </svg>
               </span>
-              <a href="tel:<?= preg_replace('/\s+/', '', \Madar\View::setting('contact_phone', '+966138330000')) ?>" dir="ltr" class="font-bold text-white hover:text-sky-600 transition-colors">
+              <a href="tel:<?= \Madar\View::cleanPhone() ?>" dir="ltr" class="font-bold text-white hover:text-sky-600 transition-colors">
                 <?= htmlspecialchars(\Madar\View::setting('contact_phone', '+966 13 833 0000')) ?>
               </a>
             </div>
@@ -564,7 +566,7 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
                 </svg>
               </span>
-              <span><?= \Madar\View::lang() === 'en' ? 'Dammam / Riyadh / Jeddah - Saudi Arabia' : 'الدمام / الرياض / جدة - المملكة العربية السعودية' ?></span>
+              <span><?= htmlspecialchars(\Madar\View::setting('contact_address', \Madar\View::lang() === 'en' ? 'Dammam / Riyadh / Jeddah - Saudi Arabia' : 'المملكة العربية السعودية، الدمام، طريق الملك عبد العزيز')) ?></span>
             </div>
           </div>
           <div class="pt-2 flex items-center gap-2">
@@ -592,8 +594,7 @@
 
   <!-- Floating WhatsApp Quick Action Button (Desktop Only: Mobile uses Thumb Dock) -->
   <?php 
-    $waLinks = \Madar\View::socialLinks();
-    $floatingWa = $waLinks['whatsapp']['url'] ?? ('https://wa.me/' . preg_replace('/[^0-9]/', '', \Madar\View::setting('contact_whatsapp', '966555555555')));
+    $floatingWa = \Madar\View::whatsappUrl();
   ?>
   <a href="<?= htmlspecialchars($floatingWa) ?>" target="_blank" rel="noopener noreferrer" 
      class="floating-whatsapp-btn hidden md:flex items-center gap-2.5 bg-[#25D366] hover:bg-[#20ba59] text-white px-3.5 py-2.5 rounded-full shadow-lg shadow-emerald-600/30 hover:shadow-xl hover:shadow-emerald-600/40 hover:-translate-y-1 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-emerald-400/40 z-40"

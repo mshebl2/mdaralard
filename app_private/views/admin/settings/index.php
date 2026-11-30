@@ -178,7 +178,7 @@
 
         <div>
           <label class="block font-bold text-slate-700 mb-1">العنوان والمقر الرئيسي:</label>
-          <input type="text" name="contact_address" value="<?= htmlspecialchars($settings['contact_address'] ?? 'المملكة العربية السعودية، الدمام، طريق الملك عبد العزيز، برج التجارة اللوجستي - الطابق 4') ?>"
+          <input type="text" name="contact_address" id="contact_address_input_tab1" oninput="if(document.getElementById('contact_address_input_tab4')) document.getElementById('contact_address_input_tab4').value = this.value" value="<?= htmlspecialchars($settings['contact_address'] ?? 'المملكة العربية السعودية، الدمام، طريق الملك عبد العزيز، برج التجارة اللوجستي - الطابق 4') ?>"
                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-brand-blue">
         </div>
 
@@ -612,6 +612,12 @@
           <label class="block font-bold text-slate-700 mb-1">البريد الإلكتروني المعتمد للمراسلات:</label>
           <input type="email" name="contact_email" value="<?= htmlspecialchars($settings['contact_email'] ?? 'info@madar-alard.sa') ?>" dir="ltr"
                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs font-code-tracking focus:ring-2 focus:ring-brand-blue">
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">العنوان والمقر المعتمد (يظهر في تذييل الموقع والصفحات):</label>
+          <input type="text" id="contact_address_input_tab4" oninput="if(document.getElementById('contact_address_input_tab1')) document.getElementById('contact_address_input_tab1').value = this.value" value="<?= htmlspecialchars($settings['contact_address'] ?? 'المملكة العربية السعودية، الدمام، طريق الملك عبد العزيز، برج التجارة اللوجستي - الطابق 4') ?>"
+                 class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs font-bold text-slate-900 focus:ring-2 focus:ring-brand-blue">
         </div>
       </div>
 

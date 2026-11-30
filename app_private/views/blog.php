@@ -270,7 +270,7 @@
                 <span><?= $readMins ?> <?= $isEn ? 'min read' : 'دقائق قراءة' ?></span>
               </div>
               <h4 class="font-headline-md text-headline-md text-slate-900 mb-3 leading-snug line-clamp-2 hover:text-sky-600 transition-colors">
-                <a href="<?= \Madar\View::url('demurrage-guide') ?>">
+                <a href="<?= \Madar\View::url('blog/' . rawurlencode($art['slug'])) ?>">
                   <?= htmlspecialchars($artTitle) ?>
                 </a>
               </h4>
@@ -279,7 +279,7 @@
               </p>
             </div>
             <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-              <a class="inline-flex items-center gap-2 text-primary font-label-capsule text-label-capsule hover:text-sky-600 transition-colors group" href="<?= \Madar\View::url('demurrage-guide') ?>">
+              <a class="inline-flex items-center gap-2 text-primary font-label-capsule text-label-capsule hover:text-sky-600 transition-colors group" href="<?= \Madar\View::url('blog/' . rawurlencode($art['slug'])) ?>">
                 <span><?= $isEn ? 'Read Full Guide' : 'قراءة المقال بالكامل' ?></span>
                 <span class="text-sky-600 text-sm font-bold group-hover:translate-x-1 transition-transform">↗</span>
               </a>
@@ -489,7 +489,7 @@
       <a class="w-full sm:w-auto text-center font-bold text-sm bg-gradient-to-r from-sky-500 to-[#1467B3] hover:from-sky-600 hover:to-[#0A192F] text-white px-8 py-3.5 rounded-full transition-all shadow-lg shadow-sky-500/25" href="<?= \Madar\View::url('quote') ?>">
         <?= $isEn ? 'Request Instant Quotation' : 'اطلب عرض سعر مخصص الآن' ?>
       </a>
-      <a class="w-full sm:w-auto text-center font-bold text-sm bg-white/10 hover:bg-white/20 border border-white/20 text-white px-8 py-3.5 rounded-full transition-all flex items-center justify-center gap-2" href="https://wa.me/966500000000" target="_blank">
+      <a class="w-full sm:w-auto text-center font-bold text-sm bg-white/10 hover:bg-white/20 border border-white/20 text-white px-8 py-3.5 rounded-full transition-all flex items-center justify-center gap-2" href="<?= \Madar\View::whatsappUrl() ?>" target="_blank" rel="noopener noreferrer">
         <span class="material-symbols-outlined text-sm text-sky-400">chat</span>
         <span><?= $isEn ? 'WhatsApp Chat' : 'محادثة واتساب سريعة' ?></span>
       </a>

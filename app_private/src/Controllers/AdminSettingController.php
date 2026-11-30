@@ -63,8 +63,42 @@ class AdminSettingController {
         // 1. Handle Text / Option Settings
         foreach ($allowedKeys as $k) {
             if (isset($_POST[$k])) {
-                $val = Security::clean($_POST[$k]);
+                $val = ($k === 'google_map_embed') ? trim($_POST[$k]) : Security::clean($_POST[$k]);
                 $this->saveSetting($k, $val);
+            }
+        }
+
+        // Handle announcement_enabled checkbox (if unchecked, not sent in $_POST)
+        $announcementEnabled = !empty($_POST['announcement_enabled']) ? '1' : '0';
+        $this->saveSetting('announcement_enabled', $announcementEnabled, 'cms');
+
+        // Synchronize and normalize WhatsApp
+        if (isset($_POST['contact_whatsapp'])) {
+            $rawWa = Security::clean($_POST['contact_whatsapp']);
+            $digits = preg_replace('/[^0-9]/', '', $rawWa);
+            if (str_starts_with($digits, '00966')) {
+                $digits = substr($digits, 2);
+            } elseif (str_starts_with($digits, '05')) {
+                $digits = '966' . substr($digits, 1);
+            } elseif (str_starts_with($digits, '5') && strlen($digits) === 9) {
+                $digits = '966' . $digits;
+            }
+            if (!empty($digits)) {
+                $this->saveSetting('contact_whatsapp', $digits, 'contact');
+                $this->saveSetting('social_whatsapp', "https://wa.me/{$digits}", 'social');
+            }
+        } elseif (isset($_POST['social_whatsapp']) && !empty($_POST['social_whatsapp'])) {
+            $digits = preg_replace('/[^0-9]/', '', $_POST['social_whatsapp']);
+            if (str_starts_with($digits, '00966')) {
+                $digits = substr($digits, 2);
+            } elseif (str_starts_with($digits, '05')) {
+                $digits = '966' . substr($digits, 1);
+            } elseif (str_starts_with($digits, '5') && strlen($digits) === 9) {
+                $digits = '966' . $digits;
+            }
+            if (!empty($digits)) {
+                $this->saveSetting('contact_whatsapp', $digits, 'contact');
+                $this->saveSetting('social_whatsapp', "https://wa.me/{$digits}", 'social');
             }
         }
 
@@ -160,6 +194,7 @@ class AdminSettingController {
             $this->saveSetting('hero_images', implode("\n", $list), 'cms');
         }
 
+        View::clearSettingsCache();
         Security::auditLog('settings_updated', 'site_settings', null, "تحديث إعدادات الموقع، الشعار، وصور الصفحات");
         View::setFlash('success', 'تم حفظ كافة الإعدادات، الشعار، وتحديث صور الموقع بنجاح.');
         header('Location: ' . View::url('admin/settings'));

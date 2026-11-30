@@ -130,7 +130,44 @@ class View {
                 return $default;
             }
         }
-        return self::$settingsCache[$key] ?? $default;
+        $val = self::$settingsCache[$key] ?? null;
+        if ($val === null || $val === '') {
+            return $default;
+        }
+        return (string)$val;
+    }
+
+    public static function clearSettingsCache(): void {
+        self::$settingsCache = [];
+    }
+
+    public static function cleanPhone(string $phone = ''): string {
+        if (empty($phone)) {
+            $phone = self::setting('contact_phone', '+966138330000');
+        }
+        return preg_replace('/[^\+0-9]/', '', $phone);
+    }
+
+    public static function whatsappNumber(): string {
+        $num = self::setting('contact_whatsapp', self::setting('contact_mobile', '966555555555'));
+        $digits = preg_replace('/[^0-9]/', '', $num);
+        if (str_starts_with($digits, '00966')) {
+            $digits = substr($digits, 2);
+        } elseif (str_starts_with($digits, '05')) {
+            $digits = '966' . substr($digits, 1);
+        } elseif (str_starts_with($digits, '5') && strlen($digits) === 9) {
+            $digits = '966' . $digits;
+        }
+        return !empty($digits) ? $digits : '966555555555';
+    }
+
+    public static function whatsappUrl(string $defaultMsg = ''): string {
+        $digits = self::whatsappNumber();
+        $url = "https://wa.me/{$digits}";
+        if (!empty($defaultMsg)) {
+            $url .= '?text=' . rawurlencode($defaultMsg);
+        }
+        return $url;
     }
 
     public static function isActive(string $uri): bool {
@@ -238,11 +275,7 @@ class View {
      * Get active configured social media links with clean vector SVGs & branding colors
      */
     public static function socialLinks(bool $onlyActive = true): array {
-        $whatsappUrl = self::setting('social_whatsapp', '');
-        if (empty($whatsappUrl)) {
-            $num = preg_replace('/[^0-9]/', '', self::setting('contact_whatsapp', self::setting('contact_mobile', '966555555555')));
-            $whatsappUrl = !empty($num) ? "https://wa.me/{$num}" : '';
-        }
+        $whatsappUrl = self::whatsappUrl();
 
         $all = [
             'whatsapp' => [

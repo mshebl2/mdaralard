@@ -176,6 +176,9 @@ if (($config['database']['driver'] ?? '') === 'mysql') {
     } catch (\Throwable $t) {
         error_log("Admin sync error: " . $t->getMessage());
     }
+
+    // Auto-seed articles, services, and default settings if empty
+    \Madar\DatabaseSeeder::runIfNeeded();
 }
 
 // Router Setup
@@ -249,12 +252,16 @@ $router->get('/admin/articles/create', [\Madar\Controllers\AdminArticleControlle
 $router->post('/admin/articles/store', [\Madar\Controllers\AdminArticleController::class, 'store'], ['staff']);
 $router->get('/admin/articles/{id}/edit', [\Madar\Controllers\AdminArticleController::class, 'edit'], ['staff']);
 $router->post('/admin/articles/{id}/update', [\Madar\Controllers\AdminArticleController::class, 'update'], ['staff']);
+$router->post('/admin/articles/{id}/delete', [\Madar\Controllers\AdminArticleController::class, 'delete'], ['staff']);
+$router->post('/admin/articles/seed-defaults', [\Madar\Controllers\AdminArticleController::class, 'seedDefaults'], ['staff']);
 
 // Services Management (Full Control over Site Services & Images)
 $router->get('/admin/services', [\Madar\Controllers\AdminServiceController::class, 'index'], ['staff']);
 $router->post('/admin/services', [\Madar\Controllers\AdminServiceController::class, 'store'], ['staff']);
 $router->post('/admin/services/{id}/update', [\Madar\Controllers\AdminServiceController::class, 'update'], ['staff']);
 $router->post('/admin/services/{id}/delete', [\Madar\Controllers\AdminServiceController::class, 'delete'], ['staff']);
+$router->post('/admin/services/{id}/toggle', [\Madar\Controllers\AdminServiceController::class, 'toggle'], ['staff']);
+$router->post('/admin/services/seed-defaults', [\Madar\Controllers\AdminServiceController::class, 'seedDefaults'], ['staff']);
 $router->post('/admin/services/{id}/toggle', [\Madar\Controllers\AdminServiceController::class, 'toggle'], ['staff']);
 
 // Institutional Settings & Users

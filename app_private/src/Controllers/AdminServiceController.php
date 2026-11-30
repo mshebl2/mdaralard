@@ -177,4 +177,11 @@ class AdminServiceController {
         header('Location: ' . View::url('admin/services'));
         exit;
     }
+
+    public function seedDefaults(): void {
+        $count = \Madar\DatabaseSeeder::seedServices(true);
+        $_SESSION['success'] = "تمت استعادة وتحديث الخدمات اللوجستية الـ 5 الافتراضية بنجاح ({$count} خدمات).";
+        header('Location: ' . View::url('admin/services'));
+        exit;
+    }
 }

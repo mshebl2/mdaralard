@@ -494,7 +494,7 @@
           </svg>
           <?= \Madar\View::lang() === 'en' ? 'Consult with a Customs Specialist' : 'تحدث فوراً مع مستشار جمركي' ?>
         </a>
-        <a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-all" href="tel:<?= preg_replace('/\s+/', '', \Madar\View::setting('contact_phone', '+966138330000')) ?>" dir="ltr">
+        <a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-all" href="tel:<?= \Madar\View::cleanPhone() ?>" dir="ltr">
           <svg class="w-5 h-5 text-sky-400 stroke-[1.75]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
           </svg>
@@ -532,8 +532,9 @@
       <a class="w-full sm:w-auto text-center font-bold text-sm bg-gradient-to-r from-sky-500 to-[#1467B3] hover:from-sky-600 hover:to-[#0A192F] text-white px-8 py-3.5 rounded-full transition-all shadow-lg shadow-sky-500/25" href="<?= \Madar\View::url('quote') ?>">
         <?= \Madar\View::lang() === 'en' ? 'Request Instant Quote' : 'اطلب عرض سعر مخصص الآن' ?>
       </a>
-      <a class="w-full sm:w-auto text-center font-bold text-sm bg-white/10 hover:bg-white/20 border border-white/20 text-white px-8 py-3.5 rounded-full transition-all" href="<?= \Madar\View::url('quote') ?>">
-        <?= \Madar\View::lang() === 'en' ? 'WhatsApp Direct Chat' : 'محادثة واتساب سريعة' ?>
+      <a class="w-full sm:w-auto text-center font-bold text-sm bg-white/10 hover:bg-white/20 border border-white/20 text-white px-8 py-3.5 rounded-full transition-all flex items-center justify-center gap-2" href="<?= \Madar\View::whatsappUrl() ?>" target="_blank" rel="noopener noreferrer">
+        <svg class="w-4 h-4 fill-current text-[#25D366]" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm.01 1.67c4.54 0 8.24 3.7 8.24 8.24 0 2.2-.86 4.27-2.42 5.82a8.188 8.188 0 01-5.82 2.42c-1.46 0-2.89-.39-4.14-1.12l-.3-.18-3.08.81.82-3-.19-.31a8.167 8.167 0 01-1.25-4.44c0-4.54 3.7-8.24 8.24-8.24zm4.51 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.25-1.49-1.39-1.74-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.23.89 2.42 1.02 2.59.13.17 1.76 2.69 4.26 3.77.6.26 1.06.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.18-.47-.3z"/></svg>
+        <span><?= \Madar\View::lang() === 'en' ? 'WhatsApp Direct Chat' : 'محادثة واتساب سريعة' ?></span>
       </a>
     </div>
   </div>

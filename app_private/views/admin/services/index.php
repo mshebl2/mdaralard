@@ -9,10 +9,19 @@
       التحكم الكامل في بطاقات الخدمات المعروضة بالصفحة الرئيسية وصفحة الخدمات، وتعديل نصوصها وصورها مباشرة من جهازك.
     </p>
   </div>
-  <button type="button" onclick="openServiceModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-sky-500 to-[#1467B3] hover:from-sky-600 hover:to-[#0A192F] text-white font-bold text-xs shadow-md shadow-sky-500/20 transition-all transform hover:-translate-y-0.5">
-    <span class="material-symbols-outlined text-base">add_circle</span>
-    <span>إضافة خدمة جديدة +</span>
-  </button>
+  <div class="flex items-center gap-2.5">
+    <form action="<?= \Madar\View::url('admin/services/seed-defaults') ?>" method="POST" class="inline" onsubmit="return confirm('هل ترغب في مزامنة واستعادة الخدمات اللوجستية الـ 5 الافتراضية؟');">
+      <?= \Madar\Security::csrfField() ?>
+      <button type="submit" class="px-3.5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-all flex items-center gap-1.5 border border-slate-300">
+        <span class="material-symbols-outlined text-sm text-[#0284C7]">sync</span>
+        <span>استعادة الخدمات الـ 5 الافتراضية</span>
+      </button>
+    </form>
+    <button type="button" onclick="openServiceModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-sky-500 to-[#1467B3] hover:from-sky-600 hover:to-[#0A192F] text-white font-bold text-xs shadow-md shadow-sky-500/20 transition-all transform hover:-translate-y-0.5">
+      <span class="material-symbols-outlined text-base">add_circle</span>
+      <span>إضافة خدمة جديدة +</span>
+    </button>
+  </div>
 </div>
 
 <?php if (!empty($_SESSION['success'])): ?>
@@ -120,9 +129,21 @@
       </div>
     <?php endforeach; ?>
   <?php else: ?>
-    <div class="col-span-full p-12 text-center bg-white rounded-3xl border border-slate-200">
-      <span class="material-symbols-outlined text-4xl text-slate-300 mb-2">category</span>
-      <p class="text-sm text-slate-500 font-bold">لا توجد خدمات مضافة حالياً.</p>
+    <div class="col-span-full p-12 text-center bg-white rounded-3xl border border-slate-200 space-y-4">
+      <div class="w-16 h-16 rounded-full bg-sky-50 text-[#0284C7] mx-auto flex items-center justify-center">
+        <span class="material-symbols-outlined text-3xl">category</span>
+      </div>
+      <div>
+        <h3 class="text-base font-bold text-slate-800">لا توجد خدمات مسجلة حالياً في قاعدة البيانات</h3>
+        <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">يمكنك إضافة خدمة جديدة مخصصة أو استعادة الخدمات اللوجستية الخمس المعتمدة بضغطة زر واحدة.</p>
+      </div>
+      <form action="<?= \Madar\View::url('admin/services/seed-defaults') ?>" method="POST" class="inline-block">
+        <?= \Madar\Security::csrfField() ?>
+        <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-[#1467B3] hover:from-sky-600 hover:to-[#0A192F] text-white text-xs font-bold shadow-md transition-all flex items-center gap-2">
+          <span class="material-symbols-outlined text-sm">download</span>
+          <span>استعادة الخدمات الخمس المعتمدة الآن</span>
+        </button>
+      </form>
     </div>
   <?php endif; ?>
 </div>

@@ -12,13 +12,31 @@
     </div>
   </div>
 
-  <form action="<?= $article ? \Madar\View::url("admin/articles/{$article['id']}/update") : \Madar\View::url('admin/articles/store') ?>" method="POST" class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6 text-xs">
+  <form action="<?= $article ? \Madar\View::url("admin/articles/{$article['id']}/update") : \Madar\View::url('admin/articles/store') ?>" method="POST" enctype="multipart/form-data" class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6 text-xs">
     <?= \Madar\Security::csrfField() ?>
 
     <div>
       <label class="block font-bold text-slate-700 mb-1" for="title">عنوان المقال الرئيسي *</label>
       <input type="text" name="title" id="title" required value="<?= htmlspecialchars($article['title'] ?? '') ?>"
              class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-brand-blue">
+    </div>
+
+    <!-- Article Cover Image Upload & Preview -->
+    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+      <label class="block font-bold text-slate-800">صورة غلاف المقال (Cover Image):</label>
+      <div class="flex flex-col sm:flex-row items-center gap-4">
+        <div class="w-32 h-20 rounded-xl bg-white border border-slate-300 overflow-hidden shrink-0 shadow-sm">
+          <img id="article-img-preview" 
+               src="<?= \Madar\View::asset(!empty($article['image_url']) ? $article['image_url'] : 'images/panoramic_containers.png') ?>" 
+               alt="معاينة الصورة" 
+               class="w-full h-full object-cover">
+        </div>
+        <div class="flex-1 space-y-1">
+          <input type="file" name="image_file" accept=".jpg,.jpeg,.png,.webp" onchange="previewArticleImg(this)"
+                 class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#1467B3] file:text-white hover:file:bg-[#0A192F] cursor-pointer">
+          <p class="text-[10px] text-slate-400">يمكنك رفع صورة جديدة من جهازك بصيغة (JPG, PNG, WebP) بدقة واضحة لتظهر كغلاف للمقال.</p>
+        </div>
+      </div>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -90,5 +108,18 @@
     </div>
 
   </form>
+
+  <script>
+    function previewArticleImg(input) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const prev = document.getElementById('article-img-preview');
+          if (prev) prev.src = e.target.result;
+        }
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+  </script>
 
 </div>

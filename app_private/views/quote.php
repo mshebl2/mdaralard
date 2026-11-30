@@ -157,7 +157,7 @@
             <p class="text-xs text-slate-500 mt-0.5"><?= $isEn ? 'Madar Al-Ard Customs Clearance Est.' : 'مؤسسة مدار الأرض للتخليص الجمركي' ?></p>
           </div>
           <div class="px-2.5 py-1 bg-blue-50 text-brand-blue text-xs font-bold rounded-full">
-            <?= $isEn ? 'Official License #4082' : 'ترخيص رسمي 4082' ?>
+            <?= $isEn ? ('Official License #' . htmlspecialchars(\Madar\View::setting('license_number', '4082'))) : ('ترخيص رسمي ' . htmlspecialchars(\Madar\View::setting('license_number', '4082'))) ?>
           </div>
         </div>
 
@@ -173,7 +173,7 @@
             </div>
             <div>
               <span class="block text-xs font-semibold text-slate-400"><?= $isEn ? 'Address & Field Offices' : 'العنوان والمقرات الميدانية' ?></span>
-              <span class="font-bold text-brand-navy"><?= $isEn ? 'Kingdom of Saudi Arabia' : 'المملكة العربية السعودية' ?></span>
+              <span class="font-bold text-brand-navy"><?= htmlspecialchars(\Madar\View::setting('contact_address', $isEn ? 'Kingdom of Saudi Arabia - Dammam' : 'المملكة العربية السعودية، الدمام، طريق الملك عبد العزيز')) ?></span>
               <span class="block text-xs text-slate-500"><?= $isEn ? 'Dammam (Headquarters) • King Abdulaziz Port • Riyadh • Jeddah' : 'الدمام (المقر الرئيسي) • ميناء الملك عبد العزيز • الرياض • جدة' ?></span>
             </div>
           </li>
@@ -187,8 +187,8 @@
             </div>
             <div>
               <span class="block text-xs font-semibold text-slate-400"><?= $isEn ? 'Unified & Field Phone' : 'الهاتف الموحد والميداني' ?></span>
-              <a href="tel:+966138330000" class="font-bold text-brand-navy hover:text-sky-600 transition-colors" dir="ltr">
-                <?= htmlspecialchars(\Madar\View::setting('company_phone', '+966 13 833 0000')) ?>
+              <a href="tel:<?= \Madar\View::cleanPhone() ?>" class="font-bold text-brand-navy hover:text-sky-600 transition-colors" dir="ltr">
+                <?= htmlspecialchars(\Madar\View::setting('contact_phone', '+966 13 833 0000')) ?>
               </a>
               <span class="block text-xs text-slate-500"><?= $isEn ? 'Available for calls & shipment arrivals' : 'متاح للمكالمات وتنسيق وصول الشحنات' ?></span>
             </div>
@@ -203,8 +203,8 @@
             </div>
             <div>
               <span class="block text-xs font-semibold text-slate-400"><?= $isEn ? 'Correspondence & Documents' : 'المراسلات والوثائق' ?></span>
-              <a href="mailto:info@madar-alard.sa" class="font-bold text-brand-navy hover:text-sky-600 transition-colors" dir="ltr">
-                <?= htmlspecialchars(\Madar\View::setting('company_email', 'info@madar-alard.sa')) ?>
+              <a href="mailto:<?= htmlspecialchars(\Madar\View::setting('contact_email', 'info@mdaralard.com')) ?>" class="font-bold text-brand-navy hover:text-sky-600 transition-colors" dir="ltr">
+                <?= htmlspecialchars(\Madar\View::setting('contact_email', 'info@mdaralard.com')) ?>
               </a>
               <span class="block text-xs text-slate-500"><?= $isEn ? 'For receiving Bills of Lading, invoices & customs forms' : 'لاستلام بوالص الشحن والفواتير والمستندات' ?></span>
             </div>
@@ -219,7 +219,7 @@
             </div>
             <div>
               <span class="block text-xs font-semibold text-slate-400"><?= $isEn ? 'Official Working Hours' : 'أوقات العمل المعتمدة' ?></span>
-              <span class="font-bold text-brand-navy"><?= $isEn ? 'Sunday - Thursday: 8:00 AM - 5:00 PM' : 'الأحد - الخميس: 8:00 ص - 5:00 م' ?></span>
+              <span class="font-bold text-brand-navy"><?= htmlspecialchars(\Madar\View::setting('working_hours', $isEn ? 'Sunday - Thursday: 8:00 AM - 5:00 PM' : 'الأحد - الخميس: 8:00 ص - 5:00 م')) ?></span>
               <span class="block text-xs text-slate-500"><?= $isEn ? 'Field clearance teams at ports operate 24/7' : 'فرق التخليص الميداني بالمنافذ تعمل 24/7' ?></span>
             </div>
           </li>

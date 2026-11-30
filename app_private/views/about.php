@@ -220,7 +220,7 @@
               : 'مرخصون ومسجلون رسمياً من قِبل هيئة الزكاة والضريبة والجمارك (ZATCA) برخصة رقم:' ?>
             <span class="inline-flex items-center gap-1.5 mx-1 font-mono font-black text-white bg-white/10 px-3 py-1 rounded-xl border border-white/20 shadow-sm" dir="ltr">
               <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-              <span>4082</span>
+              <span><?= htmlspecialchars(\Madar\View::setting('license_number', '4082')) ?></span>
             </span>
             <?= \Madar\View::lang() === 'en'
               ? 'with extensive operational field coverage across all Saudi seaports, airports, and border crossings.'

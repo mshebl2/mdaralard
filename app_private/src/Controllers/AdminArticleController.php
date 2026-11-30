@@ -51,13 +51,26 @@ class AdminArticleController {
             $slug .= '-' . time();
         }
 
+        // Handle Image Upload
+        $imageUrl = 'images/panoramic_containers.png';
+        if (!empty($_FILES['image_file']['name']) && $_FILES['image_file']['error'] === UPLOAD_ERR_OK) {
+            $ext = strtolower(pathinfo($_FILES['image_file']['name'], PATHINFO_EXTENSION));
+            if (in_array($ext, ['png', 'jpg', 'jpeg', 'webp'], true)) {
+                $filename = 'art_' . time() . '_' . substr(md5(uniqid()), 0, 6) . '.' . $ext;
+                $relPath = 'images/blog/' . $filename;
+                if (View::saveUploadedAsset($_FILES['image_file']['tmp_name'], $relPath)) {
+                    $imageUrl = $relPath;
+                }
+            }
+        }
+
         $id = Database::insert('articles', [
             'title'             => $title,
             'slug'              => $slug,
             'category'          => $category,
             'excerpt'           => $excerpt,
             'content'           => $content,
-            'image_url'         => 'assets/images/panoramic_containers.png',
+            'image_url'         => $imageUrl,
             'author_name'       => $author,
             'read_time_minutes' => max(1, $readTime),
             'is_published'      => $isPublished,
@@ -108,12 +121,26 @@ class AdminArticleController {
         $metaTitle = Security::clean($_POST['meta_title'] ?? '');
         $metaDesc = Security::clean($_POST['meta_description'] ?? '');
 
+        // Handle Image Upload
+        $imageUrl = $article['image_url'];
+        if (!empty($_FILES['image_file']['name']) && $_FILES['image_file']['error'] === UPLOAD_ERR_OK) {
+            $ext = strtolower(pathinfo($_FILES['image_file']['name'], PATHINFO_EXTENSION));
+            if (in_array($ext, ['png', 'jpg', 'jpeg', 'webp'], true)) {
+                $filename = 'art_' . time() . '_' . substr(md5(uniqid()), 0, 6) . '.' . $ext;
+                $relPath = 'images/blog/' . $filename;
+                if (View::saveUploadedAsset($_FILES['image_file']['tmp_name'], $relPath)) {
+                    $imageUrl = $relPath;
+                }
+            }
+        }
+
         Database::update('articles', [
             'title'             => $title,
             'slug'              => $slug,
             'category'          => $category,
             'excerpt'           => $excerpt,
             'content'           => $content,
+            'image_url'         => $imageUrl,
             'author_name'       => $author,
             'read_time_minutes' => max(1, $readTime),
             'is_published'      => $isPublished,
@@ -124,6 +151,25 @@ class AdminArticleController {
 
         Security::auditLog('article_updated', 'article', $article['id'], "تعديل مقال: {$title}");
         View::setFlash('success', "تم تحديث المقال بنجاح!");
+        header('Location: ' . View::url('admin/articles'));
+        exit;
+    }
+
+    public function delete(string $id): void {
+        $id = (int)$id;
+        $article = Database::fetch("SELECT * FROM articles WHERE id = :id LIMIT 1", ['id' => $id]);
+        if ($article) {
+            Database::delete('articles', 'id = :id', ['id' => $id]);
+            Security::auditLog('article_deleted', 'article', $id, "حذف مقال: {$article['title']}");
+            View::setFlash('success', "تم حذف المقال بنجاح.");
+        }
+        header('Location: ' . View::url('admin/articles'));
+        exit;
+    }
+
+    public function seedDefaults(): void {
+        $count = \Madar\DatabaseSeeder::seedArticles(true);
+        View::setFlash('success', "تمت استعادة وتحديث مقالات المدونة الـ 6 الافتراضية بنجاح ({$count} مقال).");
         header('Location: ' . View::url('admin/articles'));
         exit;
     }

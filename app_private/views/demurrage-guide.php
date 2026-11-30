@@ -535,7 +535,7 @@
 <a class="w-full sm:w-auto text-center font-bold text-sm bg-gradient-to-r from-sky-500 to-[#1467B3] hover:from-sky-600 hover:to-[#0A192F] text-white px-8 py-3.5 rounded-full transition-all shadow-lg shadow-sky-500/25" href="<?= \Madar\View::url('quote') ?>">
   <?= $isEn ? 'Request Instant Quotation' : 'اطلب عرض سعر مخصص الآن' ?>
 </a>
-<a class="w-full sm:w-auto text-center font-bold text-sm bg-white/10 hover:bg-white/20 border border-white/20 text-white px-8 py-3.5 rounded-full transition-all" href="https://wa.me/966500000000" target="_blank">
+<a class="w-full sm:w-auto text-center font-bold text-sm bg-white/10 hover:bg-white/20 border border-white/20 text-white px-8 py-3.5 rounded-full transition-all" href="<?= \Madar\View::whatsappUrl() ?>" target="_blank" rel="noopener noreferrer">
   <?= $isEn ? 'Fast WhatsApp Chat' : 'محادثة واتساب سريعة' ?>
 </a>
 </div>
