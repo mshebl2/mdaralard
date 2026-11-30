@@ -51,6 +51,7 @@ class HomeController {
     public function track(): void {
         $query = Security::clean($_GET['ref'] ?? '');
         $shipment = null;
+        $quote = null;
         $error = null;
 
         if (!empty($query)) {
@@ -64,9 +65,21 @@ class HomeController {
             );
 
             if (!$shipment) {
-                $error = View::lang() === 'en' 
-                    ? 'No shipment found matching reference, B/L, or declaration number: ' . htmlspecialchars($query)
-                    : 'لم يتم العثور على أي شحنة مسجلة برقم المرجع أو البوليصة أو البيان المدخل: ' . htmlspecialchars($query);
+                // Check if reference matches a Quote / RFQ transaction
+                $quote = Database::fetch(
+                    "SELECT * FROM `quotes` WHERE reference_no = :q OR reference_no LIKE :ql LIMIT 1",
+                    ['q' => $query, 'ql' => '%' . $query]
+                );
+
+                if ($quote) {
+                    if (!empty($quote['phone'])) {
+                        $_SESSION['client_phone'] = $quote['phone'];
+                    }
+                } else {
+                    $error = View::lang() === 'en' 
+                        ? 'No shipment or quotation request found matching reference: ' . htmlspecialchars($query)
+                        : 'لم يتم العثور على أي شحنة أو طلب تسعير مطابق لرقم المرجع: ' . htmlspecialchars($query);
+                }
             }
         }
 
@@ -75,6 +88,7 @@ class HomeController {
             'metaDescription' => View::lang() === 'en' ? 'Track your customs declaration status and clearance progress live with Madar Alard.' : 'استعلم عن حالة الفسح الجمركي والمسار الجمركي لشحنتك برقم البيان أو البوليصة.',
             'query'           => $query,
             'shipment'        => $shipment,
+            'quote'           => $quote,
             'error'           => $error
         ], 'main');
     }

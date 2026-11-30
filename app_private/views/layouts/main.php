@@ -313,6 +313,73 @@
           <span class="text-xs"><?= \Madar\View::t('nav.lang_toggle') ?></span>
         </a>
 
+        <!-- Notifications Bell for Client (Always visible for real-time alerts and replies) -->
+        <?php 
+          $mainUnread = \Madar\View::clientUnreadNotificationsCount();
+          $mainNotifs = \Madar\View::clientNotifications(5);
+        ?>
+        <div class="relative" id="main-notif-container">
+          <button type="button" onclick="toggleMainNavNotifications()" id="btn-main-notif-bell"
+                  class="relative p-1.5 sm:p-2 rounded-full text-slate-700 hover:text-brand-blue hover:bg-slate-100 transition-colors flex items-center justify-center border border-slate-200/80 bg-white/80 shadow-sm"
+                  title="<?= $isEn ? 'Notifications & Replies' : 'الإشعارات والردود' ?>">
+            <span class="material-symbols-outlined text-lg sm:text-xl">notifications</span>
+            <?php if ($mainUnread > 0): ?>
+              <span class="absolute -top-1 -right-1 min-w-[18px] h-4 px-1 rounded-full bg-red-600 text-white text-[10px] font-black flex items-center justify-center shadow-md animate-pulse">
+                <?= $mainUnread ?>
+              </span>
+            <?php endif; ?>
+          </button>
+
+          <!-- Main Dropdown Panel -->
+          <div id="main-notif-dropdown" class="hidden absolute <?= $isEn ? 'right-0' : 'left-0' ?> mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 z-50 overflow-hidden transform transition-all duration-200" dir="<?= \Madar\View::dir() ?>">
+            <div class="p-3.5 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-brand-blue text-base">notifications_active</span>
+                <span class="text-xs font-bold text-brand-navy"><?= $isEn ? 'Official Company Replies' : 'الردود والإشعارات الرسمية' ?></span>
+                <?php if ($mainUnread > 0): ?>
+                  <span class="px-2 py-0.5 rounded-full bg-red-100 text-red-800 text-[10px] font-bold"><?= $mainUnread ?> <?= $isEn ? 'New' : 'جديد' ?></span>
+                <?php endif; ?>
+              </div>
+              <a href="<?= \Madar\View::url('portal') ?>" class="text-[11px] text-brand-blue hover:underline font-bold">
+                <?= $isEn ? 'Client Portal &rarr;' : 'بوابة العميل &larr;' ?>
+              </a>
+            </div>
+
+            <div class="max-h-72 overflow-y-auto divide-y divide-slate-100">
+              <?php if (empty($mainNotifs)): ?>
+                <div class="p-5 text-center text-xs text-slate-500 space-y-2">
+                  <span class="material-symbols-outlined text-3xl text-slate-300 block">notifications_none</span>
+                  <p class="font-medium"><?= $isEn ? 'No new replies or notifications' : 'لا توجد إشعارات أو ردود جديدة حالياً' ?></p>
+                  <p class="text-[11px] text-slate-400"><?= $isEn ? 'When staff answers your quote or updates your shipment, you will be notified here.' : 'عند قيام فريق العمل بالرد على طلب التسعير أو تحديث حالة شحنتك، سيصلك إشعار فوري هنا.' ?></p>
+                  <div class="pt-2">
+                    <a href="<?= \Madar\View::url('portal') ?>" class="inline-flex items-center gap-1 text-[11px] font-bold text-brand-blue hover:underline">
+                      <span><?= $isEn ? 'Enter Client Portal (SMS)' : 'الدخول لبوابة العميل (SMS)' ?></span>
+                      <span class="material-symbols-outlined text-xs <?= $isEn ? '' : 'rotate-180' ?>">arrow_forward</span>
+                    </a>
+                  </div>
+                </div>
+              <?php else: ?>
+                <?php foreach ($mainNotifs as $nt): ?>
+                  <a href="<?= htmlspecialchars($nt['url']) ?>" class="block p-3.5 hover:bg-slate-50 transition-colors <?= !$nt['is_read'] ? 'bg-sky-50/70 border-r-4 border-sky-500' : '' ?>">
+                    <div class="flex items-start gap-2.5">
+                      <span class="w-2 h-2 rounded-full mt-1.5 shrink-0 <?= !$nt['is_read'] ? 'bg-red-500 animate-pulse' : 'bg-slate-300' ?>"></span>
+                      <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between">
+                          <span class="text-xs font-bold text-brand-navy"><?= htmlspecialchars($nt['title']) ?></span>
+                          <span class="text-[10px] text-slate-400 font-mono"><?= date('m/d H:i', strtotime($nt['created_at'])) ?></span>
+                        </div>
+                        <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                          <?= htmlspecialchars($nt['message']) ?>
+                        </p>
+                      </div>
+                    </div>
+                  </a>
+                <?php endforeach; ?>
+              <?php endif; ?>
+            </div>
+          </div>
+        </div>
+
         <a class="hidden sm:inline-flex items-center gap-2 text-xs md:text-sm font-bold text-[#0A192F] bg-slate-100/90 hover:bg-slate-200/90 hover:text-[#1467B3] px-3.5 py-2 rounded-full border border-slate-300/70 hover:border-[#1467B3] transition-all whitespace-nowrap shrink-0 group" href="<?= \Madar\View::url('portal') ?>">
           <span><?= \Madar\View::t('nav.track') ?></span>
           <svg class="w-3.5 h-3.5 text-[#0284C7] group-hover:text-[#1467B3] transition-colors <?= \Madar\View::isRtl() ? '' : 'rotate-180' ?>" fill="none" stroke="currentColor" viewbox="0 0 24 24">
@@ -629,8 +696,11 @@
       </a>
 
       <!-- Dock Item 2: Track Shipment -->
-      <a href="<?= \Madar\View::url('portal') ?>" class="flex flex-col items-center justify-center py-1 rounded-xl transition-colors <?= \Madar\View::isActive('portal') ? 'text-sky-600 font-bold' : 'text-slate-500 hover:text-brand-blue' ?>">
+      <a href="<?= \Madar\View::url('portal') ?>" class="relative flex flex-col items-center justify-center py-1 rounded-xl transition-colors <?= \Madar\View::isActive('portal') ? 'text-sky-600 font-bold' : 'text-slate-500 hover:text-brand-blue' ?>">
         <span class="material-symbols-outlined text-xl mb-0.5">travel_explore</span>
+        <?php if (!empty($mainUnread) && $mainUnread > 0): ?>
+          <span class="absolute top-0 right-3 w-2.5 h-2.5 rounded-full bg-red-600 ring-2 ring-white animate-pulse"></span>
+        <?php endif; ?>
         <span class="text-[10px] tracking-tight leading-none"><?= $isEn ? 'Track' : 'تتبع' ?></span>
       </a>
 
@@ -659,6 +729,20 @@
   </button>
 
   <script>
+    // Notifications Dropdown Controller
+    function toggleMainNavNotifications() {
+      const dd = document.getElementById('main-notif-dropdown');
+      if (dd) dd.classList.toggle('hidden');
+    }
+
+    document.addEventListener('click', function(e) {
+      const container = document.getElementById('main-notif-container');
+      const dd = document.getElementById('main-notif-dropdown');
+      if (container && dd && !container.contains(e.target)) {
+        dd.classList.add('hidden');
+      }
+    });
+
     // 1. Mobile Drawer Navigation Controller (Zero-Lag, Touch-Optimized, Robust)
     function openMobileDrawer(e) {
       if (e) {

@@ -577,4 +577,38 @@ class ClientPortalController {
         header('Location: ' . View::url());
         exit;
     }
+
+    /**
+     * AJAX endpoint to mark notification as read
+     */
+    public function markNotificationRead(): void {
+        $id = Security::clean($_POST['id'] ?? '');
+        $all = !empty($_POST['all']);
+
+        if ($all) {
+            \Madar\NotificationService::markAllAsRead();
+            View::json(['success' => true, 'message' => 'تم تحديد كافة الإشعارات كمقروءة']);
+        }
+
+        if (!empty($id)) {
+            \Madar\NotificationService::markAsRead($id);
+            View::json(['success' => true]);
+        }
+
+        View::json(['success' => false, 'message' => 'معرف الإشعار غير صحيح'], 400);
+    }
+
+    /**
+     * AJAX endpoint to fetch latest notifications list & count
+     */
+    public function notificationsJson(): void {
+        $list = \Madar\NotificationService::getClientNotifications();
+        $unread = \Madar\NotificationService::getUnreadCount();
+
+        View::json([
+            'success' => true,
+            'unread'  => $unread,
+            'items'   => $list
+        ]);
+    }
 }

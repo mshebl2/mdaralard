@@ -223,13 +223,27 @@ class AdminQuoteController {
             $updateData['admin_reply'] = $reply;
             if (!empty($reply)) {
                 $updateData['reply_date'] = date('Y-m-d H:i:s');
+                $updateData['is_client_read'] = 0;
             }
         }
 
         Database::update('quotes', $updateData, 'id = :id', ['id' => (int)$id]);
 
-        // If converted to shipment, also sync stage note & timeline
         $quote = Database::fetch("SELECT * FROM quotes WHERE id = :id LIMIT 1", ['id' => (int)$id]);
+
+        // Dispatch client notification if reply is provided
+        if (!empty($reply) && $quote) {
+            \Madar\NotificationService::notifyQuoteReply([
+                'quote_id'     => $quote['id'],
+                'reference_no' => $quote['reference_no'],
+                'client_id'    => $quote['client_id'] ?? null,
+                'phone'        => $quote['phone'],
+                'title'        => "رد جديد من إدارة مدار الأرض على طلبك رقم {$quote['reference_no']}",
+                'message'      => $reply
+            ]);
+        }
+
+        // If converted to shipment, also sync stage note & timeline
         if (!empty($quote['converted_shipment_id']) && !empty($reply)) {
             Database::update('shipments', [
                 'current_stage_note' => $reply,

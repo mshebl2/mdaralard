@@ -127,5 +127,118 @@
       </div>
     <?php endif; ?>
 
+    <!-- Quote / RFQ Inquiry Result Card (With Official Company Reply) -->
+    <?php if (!empty($quote)): ?>
+      <?php
+        $stLabels = [
+          'new'          => ['label' => $isEn ? 'New - Under Processing' : 'طلب جديد - قيد المراجعة', 'class' => 'bg-sky-50 text-sky-800 border-sky-300'],
+          'under_review' => ['label' => $isEn ? 'Under Review & Audit' : 'قيد المراجعة والتدقيق الجمركي', 'class' => 'bg-slate-100 text-slate-800 border-slate-300'],
+          'quoted'       => ['label' => $isEn ? 'Quotation Ready & Replied' : 'تم الرد وتجهيز عرض السعر', 'class' => 'bg-emerald-50 text-emerald-900 border-emerald-300'],
+          'in_progress'  => ['label' => $isEn ? 'In Clearance Progress' : 'جاري الفسح الجمركي بالميناء', 'class' => 'bg-blue-50 text-blue-900 border-blue-300'],
+          'cleared'      => ['label' => $isEn ? 'Cleared Successfully' : 'تم الفسح الجمركي بنجاح', 'class' => 'bg-emerald-100 text-emerald-900 border-emerald-400 font-bold'],
+          'delivered'    => ['label' => $isEn ? 'Delivered' : 'تم التسليم النهائي', 'class' => 'bg-blue-100 text-blue-900 border-blue-400'],
+          'converted'    => ['label' => $isEn ? 'Converted to Active Shipment' : 'معتمدة ومحولة لشحنة نشطة', 'class' => 'bg-slate-100 text-slate-800 border-slate-300'],
+          'rejected'     => ['label' => $isEn ? 'Declined' : 'معتذر عنها', 'class' => 'bg-slate-100 text-slate-500 border-slate-200']
+        ];
+        $st = $stLabels[$quote['status'] ?? 'new'] ?? ['label' => $quote['status'], 'class' => 'bg-slate-100 text-slate-700 border-slate-200'];
+        $cleanWaPhone = preg_replace('/[^0-9]/', '', \Madar\View::setting('contact_whatsapp', \Madar\View::setting('contact_phone', '966500000000')));
+      ?>
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden mb-10">
+        
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-brand-navy to-[#0A192F] text-white p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-3">
+              <span class="font-code-tracking text-2xl font-black text-sky-400" dir="ltr"><?= htmlspecialchars($quote['reference_no']) ?></span>
+              <span class="px-3 py-1 rounded-full bg-white/10 text-white text-xs font-bold"><?= $isEn ? 'Quotation / Custom Clearance RFQ' : 'طلب تسعير ومعاملة جمركية' ?></span>
+            </div>
+            <p class="text-xs text-slate-300 mt-1"><?= $isEn ? 'Client / Importer:' : 'العميل المستورد:' ?> <strong class="text-white"><?= htmlspecialchars($quote['client_name']) ?></strong> <?= !empty($quote['company_name']) ? '— ' . htmlspecialchars($quote['company_name']) : '' ?></p>
+          </div>
+
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold border <?= $st['class'] ?>">
+              <?= $st['label'] ?>
+            </span>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          
+          <!-- OFFICIAL COMPANY REPLY (HIGHLIGHTED) -->
+          <?php if (!empty($quote['admin_reply'])): ?>
+            <div class="p-6 rounded-3xl bg-gradient-to-r from-sky-50 via-blue-50/70 to-emerald-50/40 border-2 border-sky-400/80 shadow-md space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-full bg-gradient-to-r from-sky-500 to-[#1467B3] text-white flex items-center justify-center text-sm shadow-md">
+                    <span class="material-symbols-outlined text-base">verified</span>
+                  </span>
+                  <div>
+                    <h3 class="text-sm sm:text-base font-black text-brand-navy"><?= $isEn ? 'Official Company Reply & Quotation:' : 'الرد الرسمي وتفاصيل التسعيرة من إدارة مدار الأرض:' ?></h3>
+                    <?php if (!empty($quote['reply_date'])): ?>
+                      <span class="text-[11px] text-sky-700 font-bold"><?= $isEn ? 'Reply Date:' : 'تاريخ الرد:' ?> <?= date('d M Y - H:i', strtotime($quote['reply_date'])) ?></span>
+                    <?php endif; ?>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold flex items-center gap-1">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <span><?= $isEn ? 'Active Reply' : 'رد معتمد ومتاح' ?></span>
+                </span>
+              </div>
+
+              <div class="bg-white/95 p-4 sm:p-5 rounded-2xl border border-sky-200 text-slate-800 text-xs sm:text-sm leading-relaxed font-medium shadow-inner">
+                <?= nl2br(htmlspecialchars($quote['admin_reply'])) ?>
+              </div>
+
+              <!-- WhatsApp Direct Action -->
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <p class="text-xs text-slate-500"><?= $isEn ? 'You can confirm this quote or request more details directly with our customs broker:' : 'يمكنك اعتماد عرض السعر أو الاستفسار عن تفاصيل المعاملة مباشرة مع أخصائي الجمارك:' ?></p>
+                <?php 
+                  $waTxt = "السلام عليكم، بخصوص الرد على المعاملة رقم (" . $quote['reference_no'] . ")، أود الاستفسار عن: ";
+                  $waUrl = "https://wa.me/{$cleanWaPhone}?text=" . rawurlencode($waTxt);
+                ?>
+                <a href="<?= $waUrl ?>" target="_blank"
+                   class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md transition-all">
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.971.53 1.77.813 2.796.813 3.179 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.999-5.768-5.999zm3.385 8.163c-.145.411-.847.781-1.177.83-.329.049-.757.069-2.222-.538-1.745-.724-2.884-2.5-2.971-2.617-.087-.116-.708-.941-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.347.491 1.2.534 1.288.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.353.101.173.449.741.964 1.2 1.01.899 1.488.941 1.69.839.203-.102.261-.202.376-.347.116-.145.261-.174.406-.116.145.058.917.433 1.076.512.159.079.264.118.304.188.04.07.04.707-.105 1.118z"/></svg>
+                  <span><?= $isEn ? 'Reply & Confirm via WhatsApp' : 'الرد والاعتماد عبر واتساب' ?></span>
+                </a>
+              </div>
+            </div>
+          <?php else: ?>
+            <div class="p-5 rounded-2xl bg-sky-50/70 border border-sky-200 text-xs text-sky-900 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-500 animate-pulse"></span>
+                <span><?= $isEn ? 'Your inquiry is currently being evaluated by our customs operations desk. The reply will appear here shortly.' : 'طلبك قيد المراجعة وحساب التكاليف لدى فريق العمليات الجمركية. سيظهر الرد الرسمي هنا فور اعتماده.' ?></span>
+              </div>
+              <a href="https://wa.me/<?= $cleanWaPhone ?>?text=<?= rawurlencode("السلام عليكم، أود متابعة الطلب رقم " . $quote['reference_no']) ?>" target="_blank"
+                 class="text-sky-700 font-bold hover:underline shrink-0">
+                <?= $isEn ? 'Expedite Inquiry &rarr;' : 'استعجال المعاملة &larr;' ?>
+              </a>
+            </div>
+          <?php endif; ?>
+
+          <!-- Shipment Details & Specifications -->
+          <?php if (!empty($quote['shipment_details'])): ?>
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs text-slate-700 leading-relaxed">
+              <strong class="text-slate-900 block mb-1"><?= $isEn ? 'Shipment Details:' : 'تفاصيل الشحنة والبضاعة المحددة:' ?></strong>
+              <?= nl2br(htmlspecialchars($quote['shipment_details'])) ?>
+            </div>
+          <?php endif; ?>
+
+          <!-- Access Portal -->
+          <div class="p-5 rounded-2xl bg-brand-lightBlue/50 border border-brand-lightBlue flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <h4 class="text-sm font-bold text-brand-navy"><?= $isEn ? 'Manage All Your Declarations' : 'متابعة كافة معاملاتك وشحناتك' ?></h4>
+              <p class="text-xs text-slate-600 mt-0.5"><?= $isEn ? 'Enter your mobile number to view all quotations and active customs declarations.' : 'سجل دخولك برقم جوالك للاطلاع على جميع عروض الأسعار والشحنات النشطة.' ?></p>
+            </div>
+            <a href="<?= \Madar\View::url('portal') ?>" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-sky-500 to-[#1467B3] text-white text-xs font-bold shadow-md hover:from-sky-600 hover:to-[#0A192F] transition-all shrink-0">
+              <?= $isEn ? 'Client Portal &rarr;' : 'دخول بوابة العميل &larr;' ?>
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    <?php endif; ?>
+
   </div>
 </div>

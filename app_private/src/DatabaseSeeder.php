@@ -22,6 +22,9 @@ class DatabaseSeeder {
             // 3. Ensure essential site settings exist without overwriting user customizations
             self::seedDefaultSettings();
 
+            // 4. Ensure notification tables and schema columns exist
+            NotificationService::ensureTableExists();
+
         } catch (\Throwable $e) {
             error_log("DatabaseSeeder error: " . $e->getMessage());
         }

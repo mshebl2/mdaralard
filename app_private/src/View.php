@@ -354,4 +354,18 @@ class View {
 
         return $all;
     }
+
+    /**
+     * Get active client notifications list
+     */
+    public static function clientNotifications(int $limit = 8): array {
+        return NotificationService::getClientNotifications(null, null, $limit);
+    }
+
+    /**
+     * Get unread notifications count for client
+     */
+    public static function clientUnreadNotificationsCount(): int {
+        return NotificationService::getUnreadCount();
+    }
 }

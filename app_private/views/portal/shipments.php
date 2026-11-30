@@ -27,7 +27,42 @@
     $quotesList = $quotes ?? [];
     $whatsappSetting = \Madar\View::setting('contact_whatsapp', \Madar\View::setting('contact_phone', '966500000000'));
     $cleanWhatsapp = preg_replace('/[^0-9]/', '', $whatsappSetting);
+    $unreads = array_filter($quotesList, fn($item) => !empty($item['admin_reply']) && empty($item['is_client_read']));
   ?>
+
+  <!-- NEW OFFICIAL REPLIES NOTIFICATION BANNER -->
+  <?php if (!empty($unreads)): ?>
+    <div class="space-y-3">
+      <?php foreach ($unreads as $uq): ?>
+        <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-sky-50 via-blue-50 to-emerald-50/50 border-2 border-sky-400 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4" id="unread-alert-<?= $uq['id'] ?>">
+          <div class="flex items-start gap-3.5">
+            <span class="w-10 h-10 rounded-2xl bg-gradient-to-r from-sky-500 to-[#1467B3] text-white flex items-center justify-center shrink-0 shadow-md">
+              <span class="material-symbols-outlined text-xl">mark_chat_unread</span>
+            </span>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-black animate-pulse">رد جديد متاح</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-brand-navy">
+                  وردك رد رسمي من إدارة مدار الأرض على المعاملة رقم <span class="font-code-tracking font-bold text-sky-800" dir="ltr"><?= htmlspecialchars($uq['reference_no']) ?></span>
+                </h3>
+              </div>
+              <p class="text-xs text-slate-700 mt-1 line-clamp-2 leading-relaxed font-medium">
+                "<?= htmlspecialchars($uq['admin_reply']) ?>"
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0 w-full md:w-auto justify-end">
+            <a href="#quote-ref-<?= htmlspecialchars($uq['reference_no']) ?>" onclick="highlightQuoteCard('quote-ref-<?= htmlspecialchars($uq['reference_no']) ?>', 'quote_<?= $uq['id'] ?>')"
+               class="px-5 py-2.5 rounded-xl bg-brand-blue hover:bg-sky-600 text-white text-xs font-bold shadow-md transition-all flex items-center gap-1.5">
+              <span>عرض تفاصيل الرد</span>
+              <span class="material-symbols-outlined text-sm">arrow_downward</span>
+            </a>
+          </div>
+        </div>
+      <?php endforeach; ?>
+    </div>
+  <?php endif; ?>
 
   <!-- SECTION 1: Quotes and Direct Requests with Admin Replies -->
   <?php if (!empty($quotesList)): ?>
@@ -69,7 +104,7 @@
             $svcName = $serviceLabels[$q['service_type'] ?? ''] ?? ($q['service_type'] ?? 'تخليص جمركي');
           ?>
 
-          <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow p-6 sm:p-7 space-y-4">
+          <div id="quote-ref-<?= htmlspecialchars($q['reference_no']) ?>" class="quote-card-item bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-md transition-all duration-300 p-6 sm:p-7 space-y-4">
             
             <!-- Top Bar: Reference, Date, Status -->
             <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
@@ -309,5 +344,35 @@
       </div>
     </div>
   </div>
+
+  <script>
+    function highlightQuoteCard(cardId, notifId) {
+      const el = document.getElementById(cardId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('ring-4', 'ring-sky-400', 'bg-sky-50/40');
+        setTimeout(() => {
+          el.classList.remove('ring-4', 'ring-sky-400', 'bg-sky-50/40');
+        }, 3500);
+      }
+      if (notifId) {
+        const fd = new FormData();
+        fd.append('id', notifId);
+        fd.append('csrf_token', '<?= \Madar\Security::csrfToken() ?>');
+        fetch('<?= \Madar\View::url("portal/notifications/mark-read") ?>', {
+          method: 'POST',
+          body: fd,
+          headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.location.hash) {
+        const targetId = window.location.hash.substring(1);
+        setTimeout(() => highlightQuoteCard(targetId), 200);
+      }
+    });
+  </script>
 
 </div>
