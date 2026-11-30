@@ -217,6 +217,8 @@ $router->get('/portal/shipment/{tracking}', [\Madar\Controllers\ClientPortalCont
 $router->post('/portal/shipment/{tracking}/upload', [\Madar\Controllers\ClientPortalController::class, 'uploadDocument'], ['client']);
 $router->get('/portal/documents/download/{id}', [\Madar\Controllers\ClientPortalController::class, 'downloadDocument'], ['client']);
 $router->get('/portal/quote/{id}/attachment', [\Madar\Controllers\ClientPortalController::class, 'downloadQuoteAttachment'], ['client']);
+$router->post('/portal/notifications/mark-read', [\Madar\Controllers\ClientPortalController::class, 'markNotificationRead']);
+$router->get('/portal/notifications/json', [\Madar\Controllers\ClientPortalController::class, 'notificationsJson']);
 
 // ----------------------------------------------------------------------------
 // Staff & Admin Dashboard Routes
