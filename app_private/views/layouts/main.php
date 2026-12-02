@@ -644,14 +644,6 @@
               <span><?= htmlspecialchars(\Madar\View::setting('contact_address', \Madar\View::lang() === 'en' ? 'Dammam / Riyadh / Jeddah - Saudi Arabia' : 'المملكة العربية السعودية، الدمام، طريق الملك عبد العزيز')) ?></span>
             </div>
           </div>
-          <div class="pt-2 flex items-center gap-2">
-            <a href="<?= \Madar\View::url('portal') ?>" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg text-white font-bold transition-all">
-              <?= \Madar\View::t('footer.client_portal') ?>
-            </a>
-            <a href="<?= \Madar\View::url('admin/login') ?>" class="text-xs bg-white/5 hover:bg-white/15 px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all">
-              <?= \Madar\View::t('footer.staff_portal') ?>
-            </a>
-          </div>
         </div>
 
       </div>
