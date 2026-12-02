@@ -380,7 +380,7 @@
 </svg>
                   ترخيص جمارك معتمد
                 </span>
-<span>رخصة جمركية معتمدة: 4082</span>
+<span>رخصة جمركية معتمدة: <?= htmlspecialchars(\Madar\View::setting('license_number', '4082')) ?></span>
 </div>
 </div>
 <!-- END: SidebarCallToAction -->

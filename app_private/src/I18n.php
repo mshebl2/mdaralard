@@ -60,6 +60,22 @@ class I18n {
         $cur = self::$lang;
         $text = self::$messages[$cur][$key] ?? self::$messages['ar'][$key] ?? $key;
 
+        if (str_contains($text, '{license}') && !array_key_exists('license', $replace)) {
+            try {
+                $replace['license'] = View::setting('license_number', '4082');
+            } catch (\Throwable $e) {
+                $replace['license'] = '4082';
+            }
+        }
+
+        if (str_contains($text, '{phone}') && !array_key_exists('phone', $replace)) {
+            try {
+                $replace['phone'] = View::setting('contact_phone', '+966 13 833 0000');
+            } catch (\Throwable $e) {
+                $replace['phone'] = '+966 13 833 0000';
+            }
+        }
+
         if (!empty($replace)) {
             foreach ($replace as $k => $v) {
                 $text = str_replace([':' . $k, '{' . $k . '}'], (string)$v, $text);

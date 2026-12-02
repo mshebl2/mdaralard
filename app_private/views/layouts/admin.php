@@ -74,7 +74,7 @@
         </div>
         <div class="flex flex-col">
           <span class="font-black text-base text-white leading-tight">مدار الأرض</span>
-          <span class="text-[10px] text-sky-400 font-bold leading-tight">لوحة الموظفين • رخصة 4082</span>
+          <span class="text-[10px] text-sky-400 font-bold leading-tight">لوحة الموظفين • رخصة <?= htmlspecialchars(\Madar\View::setting('license_number', '4082')) ?></span>
         </div>
       </a>
 

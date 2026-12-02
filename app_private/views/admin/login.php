@@ -37,7 +37,7 @@
 
       <!-- Bottom License Tag -->
       <div class="absolute bottom-6 left-6 z-10 text-[11px] text-slate-400 font-medium bg-white/80 backdrop-blur-md px-3 py-1 rounded-full border border-slate-200/60 hidden sm:block">
-        Customs Clearance License No. 4082 • Saudi Customs (ZATCA)
+        Customs Clearance License No. <?= htmlspecialchars(\Madar\View::setting('license_number', '4082')) ?> • Saudi Customs (ZATCA)
       </div>
     </div>
 
@@ -53,7 +53,7 @@
             </div>
             <div>
               <span class="font-extrabold text-base text-slate-900 block leading-tight">مدار الأرض</span>
-              <span class="text-[10px] text-sky-600 font-bold block">رخصة تخليص جمركي 4082</span>
+              <span class="text-[10px] text-sky-600 font-bold block">رخصة تخليص جمركي <?= htmlspecialchars(\Madar\View::setting('license_number', '4082')) ?></span>
             </div>
           </div>
           <div class="inline-block text-[11px] font-bold text-[#0047B3] bg-blue-50 px-3 py-1 rounded-full mb-2.5">

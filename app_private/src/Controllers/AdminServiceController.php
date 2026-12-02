@@ -112,7 +112,7 @@ class AdminServiceController {
         $badgeText = Security::clean($_POST['badge_text'] ?? $service['badge_text']);
         $icon = Security::clean($_POST['icon'] ?? $service['icon']);
         $sortOrder = (int)($_POST['sort_order'] ?? $service['sort_order']);
-        $isActive = isset($_POST['is_active']) ? (int)$_POST['is_active'] : $service['is_active'];
+        $isActive = !empty($_POST['is_active']) ? 1 : 0;
 
         $imageUrl = $service['image_url'];
 

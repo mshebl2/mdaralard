@@ -13,7 +13,7 @@ return [
 
     // Brand
     'brand.name' => 'Madar Alard',
-    'brand.sub' => 'Customs Clearance • License 4082',
+    'brand.sub' => 'Customs Clearance • License {license}',
     'brand.full' => 'Madar Alard Customs Clearance & Logistics Establishment',
 
     // Hero Section
@@ -53,7 +53,7 @@ return [
     'workflow.title' => 'How to Get Started in 3 Simple Steps',
     'workflow.desc' => 'A seamless, automated clearance journey from shipping to warehouse delivery.',
     'workflow.step1_title' => 'FASAH Platform Authorization',
-    'workflow.step1_desc' => 'Issue an instant electronic mandate to Madar Alard Establishment (License 4082) to initiate clearance immediately.',
+    'workflow.step1_desc' => 'Issue an instant electronic mandate to Madar Alard Establishment (License {license}) to initiate clearance immediately.',
     'workflow.step2_title' => 'Pre-Arrival Document Audit',
     'workflow.step2_desc' => 'Comprehensive review of commercial invoices, B/L, and SABER certificates before vessel arrival to ensure Green Lane routing.',
     'workflow.step3_title' => 'Clearance & Container Dispatch',
@@ -116,7 +116,7 @@ return [
     'cta.title' => 'Partner with Madar Alard & Ship with Absolute Confidence!',
     'cta.desc' => 'Our dedicated team is ready to review your shipment documents and provide the best clearance quotation with a free pre-audit.',
     'cta.btn_quote' => 'Request a Quote Now',
-    'cta.btn_call' => '+966 13 833 0000',
+    'cta.btn_call' => '{phone}',
 
     // Blog
     'blog.badge' => 'Customs Knowledge & Insights',
@@ -135,5 +135,5 @@ return [
     'footer.client_portal' => 'Client Portal',
     'footer.staff_portal' => 'Staff Login',
     'footer.rights' => 'All Rights Reserved.',
-    'footer.license_note' => 'Accredited Customs Clearance License No. 4082 • Unified FASAH System'
+    'footer.license_note' => 'Accredited Customs Clearance License No. {license} • Unified FASAH System'
 ];

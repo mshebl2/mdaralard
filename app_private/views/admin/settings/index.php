@@ -141,7 +141,7 @@
             <h3 class="text-sm font-bold text-brand-navy uppercase tracking-wider">البيانات القانونية والاعتماد الجمركي</h3>
             <p class="text-[11px] text-slate-500 mt-0.5">تظهر هذه المعلومات في ترويسة الموقع، التذييل، والوثائق الرسمية.</p>
           </div>
-          <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-200">ترخيص 4082 ساري</span>
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-200">ترخيص <?= htmlspecialchars(!empty($settings['license_number']) ? $settings['license_number'] : '4082') ?> ساري</span>
         </div>
         
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -190,7 +190,7 @@
 
         <div>
           <label class="block font-bold text-slate-700 mb-1">نبذة تعريفية شاملة عن المؤسسة:</label>
-          <textarea name="site_description" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-brand-blue"><?= htmlspecialchars($settings['site_description'] ?? '') ?></textarea>
+          <textarea name="site_description" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-brand-blue"><?= htmlspecialchars(!empty($settings['site_description']) ? $settings['site_description'] : 'مؤسسة سعودية معتمدة ومتخصصة في تقديم خدمات التخليص الجمركي الشامل والنقل اللوجستي والاستشارات لكبرى الشركات في كافة موانئ ومنافذ المملكة.') ?></textarea>
         </div>
       </div>
     </div>
@@ -859,20 +859,21 @@
           </div>
         </div>
         
+        <?php $licSetting = htmlspecialchars(!empty($settings['license_number']) ? $settings['license_number'] : '4082'); ?>
         <div>
           <label class="block font-bold text-slate-700 mb-1">عنوان الموقع الرئيسي في جوجل (Meta Title):</label>
-          <input type="text" name="meta_title" value="<?= htmlspecialchars($settings['meta_title'] ?? 'مؤسسة مدار الأرض للتخليص الجمركي | رخصة معتمدة 4082') ?>"
+          <input type="text" name="meta_title" value="<?= htmlspecialchars($settings['meta_title'] ?? "مؤسسة مدار الأرض للتخليص الجمركي | رخصة معتمدة {$licSetting}") ?>"
                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs font-bold text-slate-900 focus:ring-2 focus:ring-brand-blue">
         </div>
 
         <div>
           <label class="block font-bold text-slate-700 mb-1">وصف الميتا لمحركات البحث (Meta Description):</label>
-          <textarea name="meta_description" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs leading-relaxed focus:ring-2 focus:ring-brand-blue"><?= htmlspecialchars($settings['meta_description'] ?? 'مؤسسة مدار الأرض للتخليص الجمركي رخصة 4082. خدمات فسح فوري للشحنات البحرية والجوية والبرية بميناء الدمام، جدة، ومطار الرياض مع تجنب غرامات الأرضيات وشهادات سابر.') ?></textarea>
+          <textarea name="meta_description" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs leading-relaxed focus:ring-2 focus:ring-brand-blue"><?= htmlspecialchars($settings['meta_description'] ?? "مؤسسة مدار الأرض للتخليص الجمركي رخصة {$licSetting}. خدمات فسح فوري للشحنات البحرية والجوية والبرية بميناء الدمام، جدة، ومطار الرياض مع تجنب غرامات الأرضيات وشهادات سابر.") ?></textarea>
         </div>
 
         <div>
           <label class="block font-bold text-slate-700 mb-1">الكلمات المفتاحية المستهدفة (Meta Keywords):</label>
-          <textarea name="meta_keywords" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs leading-relaxed focus:ring-2 focus:ring-brand-blue"><?= htmlspecialchars($settings['meta_keywords'] ?? 'تخليص جمركي, مخلص جمركي معتمد, تخليص جمركي ميناء الملك عبدالعزيز بالدمام, تخليص جمركي الدمام, تخليص جمركي ميناء جدة الإسلامي, تخليص جمركي مطار الملك خالد الرياض, تخليص جمركي جسر الملك فهد, مكتب تخليص جمركي, شركة تخليص جمركي السعودية, تفويض منصة فسح, شهادات سابر SABER, فسح هيئة الغذاء والدواء SFDA, تصنيف بنود التعريفة HS Code, تفادي غرامات الأرضيات بالموانئ, رخصة تخليص جمركي 4082, خدمات لوجستية واستيراد وتصدير') ?></textarea>
+          <textarea name="meta_keywords" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs leading-relaxed focus:ring-2 focus:ring-brand-blue"><?= htmlspecialchars($settings['meta_keywords'] ?? "تخليص جمركي, مخلص جمركي معتمد, تخليص جمركي ميناء الملك عبدالعزيز بالدمام, تخليص جمركي الدمام, تخليص جمركي ميناء جدة الإسلامي, تخليص جمركي مطار الملك خالد الرياض, تخليص جمركي جسر الملك فهد, مكتب تخليص جمركي, شركة تخليص جمركي السعودية, تفويض منصة فسح, شهادات سابر SABER, فسح هيئة الغذاء والدواء SFDA, تصنيف بنود التعريفة HS Code, تفادي غرامات الأرضيات بالموانئ, رخصة تخليص جمركي {$licSetting}, خدمات لوجستية واستيراد وتصدير") ?></textarea>
           <p class="text-[11px] text-slate-400 mt-1">افصل بين الكلمات بفاصلة (,). تم تضمين أهم الكلمات اللوجستية السعودية عالية البحث مسبقاً.</p>
         </div>
 

@@ -365,7 +365,8 @@
       <!-- Floating Badge on Map -->
       <div class="absolute bottom-4 <?= $isEn ? 'left-4' : 'right-4' ?> bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-slate-200/80 shadow-lg flex items-center gap-2.5 text-xs">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
-        <span class="font-bold text-slate-800"><?= $isEn ? 'Official Registered Office • ZATCA License 4082' : 'المقر المعتمد رسمياً • رخصة تخليص جمركي 4082' ?></span>
+        <?php $quoteLic = htmlspecialchars(\Madar\View::setting('license_number', '4082')); ?>
+        <span class="font-bold text-slate-800"><?= $isEn ? "Official Registered Office • ZATCA License {$quoteLic}" : "المقر المعتمد رسمياً • رخصة تخليص جمركي {$quoteLic}" ?></span>
       </div>
     </div>
   </section>

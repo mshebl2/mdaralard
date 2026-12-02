@@ -1,17 +1,18 @@
-?<?php
+<?php
   $isEn = (\Madar\View::lang() === 'en');
-  $defaultArTitle = \Madar\View::setting('meta_title', 'تخليص جمركي موثوق وسريع بالمملكة | مؤسسة مدار الأرض رخصة 4082');
-  $defaultEnTitle = 'Madar Alard | Saudi Customs Clearance Broker & Logistics License 4082';
+  $lic = \Madar\View::setting('license_number', '4082');
+  $defaultArTitle = \Madar\View::setting('meta_title', "تخليص جمركي موثوق وسريع بالمملكة | مؤسسة مدار الأرض رخصة {$lic}");
+  $defaultEnTitle = "Madar Alard | Saudi Customs Clearance Broker & Logistics License {$lic}";
   $seoTitle = $pageTitle ?? ($isEn ? $defaultEnTitle : $defaultArTitle);
 
-  $defaultArDesc = \Madar\View::setting('meta_description', 'مؤسسة مدار الأرض للتخليص الجمركي رخصة 4082. خدمات فسح فوري للشحنات البحرية والجوية والبرية بميناء الدمام، جدة، ومطار الرياض مع تجنب غرامات الأرضيات وشهادات سابر.');
-  $defaultEnDesc = 'Madar Alard Customs Clearance Establishment (License 4082). Fast sea, air, and land clearance across King Abdulaziz Port Dammam, Jeddah, and Riyadh with zero demurrage.';
+  $defaultArDesc = \Madar\View::setting('meta_description', "مؤسسة مدار الأرض للتخليص الجمركي رخصة {$lic}. خدمات فسح فوري للشحنات البحرية والجوية والبرية بميناء الدمام، جدة، ومطار الرياض مع تجنب غرامات الأرضيات وشهادات سابر.");
+  $defaultEnDesc = "Madar Alard Customs Clearance Establishment (License {$lic}). Fast sea, air, and land clearance across King Abdulaziz Port Dammam, Jeddah, and Riyadh with zero demurrage.";
   $seoDesc = $metaDescription ?? ($isEn ? $defaultEnDesc : $defaultArDesc);
 
   $customKeywords = \Madar\View::setting('meta_keywords', '');
   $seoKeywords = $isEn
-    ? 'Customs Clearance Saudi Arabia, Saudi Customs Broker, King Abdulaziz Port Dammam Customs Clearance, Jeddah Islamic Port Clearance, Riyadh Airport Cargo Clearance, FASAH Platform Customs Authorization, SABER Conformity Certificates, SFDA Food and Medical Clearance, HS Code Customs Tariff Classification, Port Demurrage Elimination Saudi Ports, Accredited Customs Broker License 4082, Inland Freight Saudi Arabia'
-    : (!empty($customKeywords) ? $customKeywords : 'تخليص جمركي, مخلص جمركي معتمد, تخليص جمركي ميناء الملك عبدالعزيز بالدمام, تخليص جمركي الدمام, تخليص جمركي ميناء جدة الإسلامي, تخليص جمركي مطار الملك خالد الرياض, تخليص جمركي جسر الملك فهد, مكتب تخليص جمركي, شركة تخليص جمركي السعودية, تفويض منصة فسح, شهادات سابر SABER, فسح هيئة الغذاء والدواء SFDA, تصنيف بنود التعريفة HS Code, تفادي غرامات الأرضيات بالموانئ, رخصة تخليص جمركي 4082, خدمات لوجستية واستيراد وتصدير');
+    ? "Customs Clearance Saudi Arabia, Saudi Customs Broker, King Abdulaziz Port Dammam Customs Clearance, Jeddah Islamic Port Clearance, Riyadh Airport Cargo Clearance, FASAH Platform Customs Authorization, SABER Conformity Certificates, SFDA Food and Medical Clearance, HS Code Customs Tariff Classification, Port Demurrage Elimination Saudi Ports, Accredited Customs Broker License {$lic}, Inland Freight Saudi Arabia"
+    : (!empty($customKeywords) ? $customKeywords : "تخليص جمركي, مخلص جمركي معتمد, تخليص جمركي ميناء الملك عبدالعزيز بالدمام, تخليص جمركي الدمام, تخليص جمركي ميناء جدة الإسلامي, تخليص جمركي مطار الملك خالد الرياض, تخليص جمركي جسر الملك فهد, مكتب تخليص جمركي, شركة تخليص جمركي السعودية, تفويض منصة فسح, شهادات سابر SABER, فسح هيئة الغذاء والدواء SFDA, تصنيف بنود التعريفة HS Code, تفادي غرامات الأرضيات بالموانئ, رخصة تخليص جمركي {$lic}, خدمات لوجستية واستيراد وتصدير");
 ?>
 <!DOCTYPE html>
 <html dir="<?= \Madar\View::dir() ?>" lang="<?= \Madar\View::lang() ?>">
@@ -76,8 +77,8 @@
         "logo" => \Madar\View::asset('images/logo.png'),
         "image" => \Madar\View::asset('images/logo.png'),
         "description" => $isEn
-          ? "Accredited customs brokerage establishment (ZATCA License 4082) providing fast sea, air, and land clearance across King Abdulaziz Port Dammam, Jeddah Islamic Port, and Riyadh Airport."
-          : "مؤسسة تخليص جمركي معتمدة ومرخصة برقم 4082 من هيئة الزكاة والضريبة والجمارك (ZATCA)، تغطي ميناء الدمام، ميناء جدة الإسلامي، ومطار الرياض الدولي.",
+          ? "Accredited customs brokerage establishment (ZATCA License {$lic}) providing fast sea, air, and land clearance across King Abdulaziz Port Dammam, Jeddah Islamic Port, and Riyadh Airport."
+          : "مؤسسة تخليص جمركي معتمدة ومرخصة برقم {$lic} من هيئة الزكاة والضريبة والجمارك (ZATCA)، تغطي ميناء الدمام، ميناء جدة الإسلامي، ومطار الرياض الدولي.",
         "telephone" => \Madar\View::cleanPhone(),
         "email" => \Madar\View::setting('contact_email', 'info@mdaralard.com'),
         "priceRange" => "$$",
@@ -203,8 +204,8 @@
             "acceptedAnswer" => [
               "@type" => "Answer",
               "text" => $isEn
-                ? "Yes, Madar Alard is officially licensed under customs clearance license #4082 issued and accredited by the Zakat, Tax and Customs Authority (ZATCA)."
-                : "نعم، مؤسسة مدار الأرض مرخصة رسمياً بموجب رخصة تخليص جمركي رقم 4082 صادرة ومعتمدة من هيئة الزكاة والضريبة والجمارك (ZATCA)."
+                ? "Yes, Madar Alard is officially licensed under customs clearance license #{$lic} issued and accredited by the Zakat, Tax and Customs Authority (ZATCA)."
+                : "نعم، مؤسسة مدار الأرض مرخصة رسمياً بموجب رخصة تخليص جمركي رقم {$lic} صادرة ومعتمدة من هيئة الزكاة والضريبة والجمارك (ZATCA)."
             ]
           ]
         ]
@@ -548,7 +549,7 @@
           </p>
           <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-xs font-bold text-sky-400">
             <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-            <span><?= htmlspecialchars(\Madar\View::setting('license_number', '4082 معتمد من ZATCA')) ?></span>
+            <span><?= $isEn ? ('License #' . htmlspecialchars($lic) . ' • ZATCA Accredited') : ('رخصة رقم ' . htmlspecialchars($lic) . ' • معتمد من ZATCA') ?></span>
           </div>
 
           <!-- Social Media Channels Bar -->

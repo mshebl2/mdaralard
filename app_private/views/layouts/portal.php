@@ -176,7 +176,7 @@
   <!-- Footer -->
   <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-400">
     <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-      <span>مؤسسة مدار الأرض للتخليص الجمركي • رخصة رقم 4082 معتمدة من ZATCA</span>
+      <span><?= htmlspecialchars(\Madar\View::setting('site_name', 'مؤسسة مدار الأرض للتخليص الجمركي')) ?> • رخصة رقم <?= htmlspecialchars(\Madar\View::setting('license_number', '4082')) ?> معتمدة من ZATCA</span>
       <span>الدعم الفني والمتابعة: <?= htmlspecialchars(\Madar\View::setting('contact_phone', '+966 13 833 0000')) ?></span>
     </div>
   </footer>

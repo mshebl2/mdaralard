@@ -60,6 +60,9 @@ class AdminSettingController {
             'max_upload_size_mb'
         ];
 
+        $oldLicense = trim(View::setting('license_number', '4082'));
+        $newLicense = isset($_POST['license_number']) ? trim(Security::clean($_POST['license_number'])) : $oldLicense;
+
         // 1. Handle Text / Option Settings
         foreach ($allowedKeys as $k) {
             if (isset($_POST[$k])) {
@@ -73,6 +76,14 @@ class AdminSettingController {
                 } else {
                     $val = Security::clean($_POST[$k]);
                 }
+
+                // Automatically sync old license number references in CMS badge and SEO fields when license_number changes
+                if ($oldLicense !== '' && $newLicense !== '' && $oldLicense !== $newLicense
+                    && in_array($k, ['hero_badge', 'meta_title', 'meta_description', 'meta_keywords'], true)
+                    && str_contains($val, $oldLicense)) {
+                    $val = str_replace($oldLicense, $newLicense, $val);
+                }
+
                 $grp = in_array($k, ['meta_title', 'meta_description', 'meta_keywords', 'google_site_verification']) ? 'seo' : 'general';
                 $this->saveSetting($k, $val, $grp);
             }
