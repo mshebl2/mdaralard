@@ -13,7 +13,7 @@
   if ($heroInterval < 2000) $heroInterval = 5000;
 ?>
 <!-- BEGIN: Hero Section -->
-<section class="relative min-h-[92vh] flex items-center justify-center pt-28 pb-16 px-4 overflow-hidden bg-[#071224]" data-purpose="hero-section" id="home">
+<section class="relative min-h-[92vh] flex items-center justify-center pt-36 sm:pt-40 pb-16 px-4 overflow-hidden bg-[#071224]" data-purpose="hero-section" id="home">
   <!-- Hero Background Multi-Image Slider -->
   <div class="absolute inset-0 z-0 overflow-hidden bg-[#071224]" id="hero-slider" data-interval="<?= $heroInterval ?>">
     <?php foreach ($heroSlides as $idx => $slideImg): ?>

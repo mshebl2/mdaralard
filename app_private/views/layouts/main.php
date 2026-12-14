@@ -406,6 +406,18 @@
       </div>
 
     </div>
+
+    <!-- Bilingual Brand Identity Bar Directly Below Navbar -->
+    <div class="mt-2 flex justify-center pointer-events-none px-2">
+      <div class="inline-flex flex-col items-center justify-center px-5 py-1.5 rounded-2xl bg-[#0A192F]/85 backdrop-blur-md border border-white/15 shadow-lg text-center">
+        <span class="text-xs sm:text-sm font-extrabold text-white leading-snug tracking-normal">
+          مؤسسة مدار الأرض للتخليص الجمركي
+        </span>
+        <span class="text-[10px] sm:text-[11px] font-bold text-sky-300 tracking-wider uppercase leading-tight mt-0.5" dir="ltr">
+          MDAR AL-ARD CUSTOM CLEARANCE EST
+        </span>
+      </div>
+    </div>
   </header>
   <!-- END: Floating Navigation Bar -->
 
