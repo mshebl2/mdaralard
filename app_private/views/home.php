@@ -39,25 +39,8 @@
           <span><?= htmlspecialchars(\Madar\View::setting('hero_badge', \Madar\View::t('hero.badge'))) ?></span>
         </div>
 
-        <!-- Main Headline with Elite Arabic Typography (High Contrast, Drop Shadows, No Collision) -->
-        <?php $cmsHeroTitle = \Madar\View::setting('hero_title'); ?>
-        <?php if (!empty($cmsHeroTitle)): ?>
-          <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-extrabold text-white leading-[1.38] sm:leading-[1.32] tracking-normal mb-2 drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
-            <?= nl2br(htmlspecialchars($cmsHeroTitle)) ?>
-          </h1>
-        <?php else: ?>
-          <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-extrabold text-white leading-[1.38] sm:leading-[1.32] tracking-normal mb-2 drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
-            <span class="block text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] pb-1 sm:pb-2">
-              <?= \Madar\View::t('hero.title') ?>
-            </span>
-            <span class="block text-sky-400 font-black drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]">
-              <?= \Madar\View::t('hero.title_highlight') ?>
-            </span>
-          </h1>
-        <?php endif; ?>
-
         <!-- Description with High-Contrast White Text and Generous Rhythm -->
-        <p class="text-base sm:text-lg md:text-xl text-white max-w-2xl font-medium leading-[1.9] sm:leading-[1.95] pt-1 pb-1 mx-auto lg:mx-0 drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
+        <p class="text-lg sm:text-xl md:text-2xl text-white max-w-2xl font-bold leading-[1.85] sm:leading-[1.9] pt-1 pb-1 mx-auto lg:mx-0 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
           <?= htmlspecialchars(\Madar\View::setting('hero_subtitle', \Madar\View::t('hero.desc'))) ?>
         </p>
 

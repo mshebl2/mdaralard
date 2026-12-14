@@ -408,12 +408,12 @@
     </div>
 
     <!-- Bilingual Brand Identity Bar Directly Below Navbar -->
-    <div class="mt-2 flex justify-center pointer-events-none px-2">
-      <div class="inline-flex flex-col items-center justify-center px-5 py-1.5 rounded-2xl bg-[#0A192F]/85 backdrop-blur-md border border-white/15 shadow-lg text-center">
-        <span class="text-xs sm:text-sm font-extrabold text-white leading-snug tracking-normal">
+    <div class="mt-2 pointer-events-none">
+      <div class="max-w-6xl mx-auto rounded-2xl bg-[#0A192F]/85 backdrop-blur-md border border-white/15 shadow-lg px-4 py-2 text-center flex flex-col items-center justify-center">
+        <span class="text-sm sm:text-base md:text-lg font-black text-white leading-snug tracking-normal">
           مؤسسة مدار الأرض للتخليص الجمركي
         </span>
-        <span class="text-[10px] sm:text-[11px] font-bold text-sky-300 tracking-wider uppercase leading-tight mt-0.5" dir="ltr">
+        <span class="text-[11px] sm:text-xs font-bold text-sky-300 tracking-[0.18em] uppercase leading-tight mt-0.5" dir="ltr">
           MDAR AL-ARD CUSTOM CLEARANCE EST
         </span>
       </div>
